@@ -45,7 +45,7 @@ extern "C" {
 
 #define PTRC_TUNNEL_HALF_X          960
 #define PTRC_TUNNEL_HALF_Y          540
-#define PTRC_TUNNEL_HALF_Z          240
+#define PTRC_TUNNEL_HALF_Z          1660
 
 #define PTRC_PYRAMID_CENTER_X       (-320)
 #define PTRC_PYRAMID_CENTER_Z       55
@@ -93,6 +93,9 @@ typedef struct {
     uint32_t          clock_phase_24;
     uint32_t          observer_sub_takt;
     uint32_t          pyramid_angle_idx;
+    uint32_t tunnel_geometry_mode;
+    uint32_t cam_yaw_idx;
+    uint32_t cam_pitch_idx;
     uint32_t          active_load;
     uint32_t          assigned_engines;
     uint32_t          bound_clusters;
