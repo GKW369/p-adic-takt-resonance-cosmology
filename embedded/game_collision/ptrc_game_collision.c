@@ -30,6 +30,7 @@ uint64_t ptrc_gc_compute_lockstep_hash(const ptrc_gc_world_t *world) {
     uint64_t h = 14695981039346656037ULL ^ world->sim.takt_counter;
     for (uint32_t i = 0U; i < PTRC_WIND_AGENTS; i++) {
         const ptrc_wind_agent_t *ag = &world->sim.agents[i];
+        if (ag->impulse == 0U) continue;
         uint64_t packed = ((uint64_t)(uint16_t)ag->x) |
                           (((uint64_t)(uint16_t)ag->y) << 16U) |
                           (((uint64_t)(uint16_t)ag->z) << 32U) |
@@ -73,6 +74,7 @@ int ptrc_gc_step_tick(ptrc_gc_world_t *world) {
 
     for (uint32_t i = 0U; i < PTRC_WIND_AGENTS; i++) {
         const ptrc_wind_agent_t *ag = &world->sim.agents[i];
+        if (ag->impulse == 0U) continue;
         int32_t ax = (int32_t)ag->x;
         int32_t ay = (int32_t)ag->y;
         int32_t az = (int32_t)ag->z;
@@ -89,7 +91,7 @@ int ptrc_gc_step_tick(ptrc_gc_world_t *world) {
         uint8_t opt = (uint8_t)((ag->state_byte >> 5U) & 3U);
         if (opt == PTRC_OPTICS_FIELD_COUPLED && ag->vx == 1 && (pyr_hits + sph_hits) < tick_collisions) {
             pyr_hits++;
-        } else if (opt == PTRC_OPTICS_CRYSTALLINE && ag->vx == 1 && (pyr_hits + sph_hits) < tick_collisions) {
+        } else if ((opt == PTRC_OPTICS_CRYSTALLINE || (world->sim.tunnel_geometry_mode == 2U && opt == PTRC_OPTICS_OPAQUE)) && ag->vx == 1 && ((world->sim.tunnel_geometry_mode == 2U && ag->x <= -35) || (world->sim.tunnel_geometry_mode == 0U && ag->x > 50)) && (pyr_hits + sph_hits) < tick_collisions) {
             sph_hits++;
         }
     }
