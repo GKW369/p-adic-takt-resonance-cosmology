@@ -134,7 +134,7 @@ def run_benchmark(duration_sec: float, width: int, height: int, steps_per_frame:
     print("=" * 78)
     print(f"System / CPU       : {platform.system()} {platform.machine()} ({os.cpu_count()} Logische Kerne)")
     print(f"Aufloesung         : {width} x {height} (Full-HD RGB24, 100% Integer, 0x00-frei)")
-    print(f"Geometrie          : 32cm x 18cm x 8cm | {PTRC_WIND_AGENTS:,} Cluster (1+12 = {PTRC_WIND_AGENTS * 13:,} Kristalle)")
+    print(f"Geometrie          : 46cm x 18cm x 18cm (Quadrat-Querschnitt) | {PTRC_WIND_AGENTS:,} Cluster (1+12 = {PTRC_WIND_AGENTS * 13:,} Kristalle)")
     print(f"Parallel-Engines   : {PTRC_MAX_ENGINES}x pTRC-Sektor-Engines | Takte/Frame: {steps_per_frame}")
     print(f"Messdauer          : {elapsed:.2f} s | Frames: {total_frames:,} | Takte: {total_takts:,}")
     print("-" * 78)
