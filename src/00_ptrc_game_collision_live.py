@@ -25,6 +25,8 @@ auf Basis der pTRC Light-Universe Engine v4.6.0.
 from __future__ import annotations
 
 import os
+import signal
+import sys
 
 import argparse
 import ctypes
@@ -147,14 +149,15 @@ class PtrcGameCollisionLiveViewer:
         self.paused = False
         self.closing = False
         self.after_id = None
-        self.fullscreen = False
+        self.fullscreen = True
         self.steps_per_frame = 1
         self.start_time = time.perf_counter()
 
         self.root = tk.Tk()
-        self.root.title("pTRC Game-Collision Engine v4.6.0 — Zero-Tunneling & Lockstep Showcase (1920x1080)")
+        self.root.attributes("-fullscreen", True)
+        self.root.title("pTRC Light-Universe Engine v4.6.0 — 3D Crystal Wind-Tunnel & Collision Showcase (1920x1080)")
         self.root.configure(bg="#010206")
-        self.root.geometry(f"{self.width}x{self.height}")
+        self.root.geometry(f"{self.root.winfo_screenwidth()}x{self.root.winfo_screenheight()}+0+0")
 
         self.photo = tk.PhotoImage(width=self.width, height=self.height)
         self.canvas = tk.Canvas(self.root, width=self.width, height=self.height, bg="#010206", highlightthickness=0)
@@ -172,10 +175,53 @@ class PtrcGameCollisionLiveViewer:
         self.root.bind("<space>", lambda _e: setattr(self, "paused", not self.paused))
         self.root.bind("<plus>", lambda _e: setattr(self, "steps_per_frame", min(137, self.steps_per_frame + 1)))
         self.root.bind("<minus>", lambda _e: setattr(self, "steps_per_frame", max(1, self.steps_per_frame - 1)))
+        self.root.bind("<m>", lambda _e: self._toggle_mobile())
+        self.root.bind("<M>", lambda _e: self._toggle_mobile())
         self.root.bind("<f>", lambda _e: self._toggle_fs())
         self.root.bind("<F>", lambda _e: self._toggle_fs())
+        self.root.bind_all("<g>", lambda _e: self._toggle_geom())
+        self.root.bind_all("<g>", lambda _e: self._set_geom(1))
+        self.root.bind_all("<G>", lambda _e: self._set_geom(1))
+        self.root.bind_all("<s>", lambda _e: self._set_geom(2))
+        self.root.bind_all("<S>", lambda _e: self._set_geom(2))
+        self.root.bind_all("<p>", lambda _e: self._set_geom(0))
+        self.root.bind_all("<P>", lambda _e: self._set_geom(0))
+        self.root.bind_all("<Left>", lambda _e: self._rot_cam(-48, 0))
+        self.root.bind_all("<Right>", lambda _e: self._rot_cam(48, 0))
+        self.root.bind_all("<Up>", lambda _e: self._rot_cam(0, -48))
+        self.root.bind_all("<Down>", lambda _e: self._rot_cam(0, 48))
+        self.root.bind_all("<r>", lambda _e: self._rot_cam(0, 0, True))
+        self.root.bind_all("<R>", lambda _e: self._rot_cam(0, 0, True))
         self.root.bind("<Escape>", lambda _e: self.close())
         self.root.protocol("WM_DELETE_WINDOW", self.close)
+
+    def _set_geom(self, mode: int) -> None:
+        target = mode if self.world.sim.tunnel_geometry_mode != mode else 0
+        self.lib.ptrc_gc_init(ctypes.byref(self.world), self.seed)
+        self.world.sim.tunnel_geometry_mode = target
+
+    def _rot_cam(self, dy: int, dp: int, reset: bool = False) -> None:
+        if reset:
+            self.world.sim.cam_yaw_idx = 0
+            self.world.sim.cam_pitch_idx = 0
+        else:
+            self.world.sim.cam_yaw_idx = (self.world.sim.cam_yaw_idx + dy) % 2192
+            self.world.sim.cam_pitch_idx = (self.world.sim.cam_pitch_idx + dp) % 2192
+
+    def _toggle_mobile(self) -> None:
+        self.width = 608 if self.width == 1920 else 1920
+        self.height = 1080
+        hb = f"P6\n{self.width} {self.height}\n255\n".encode("ascii")
+        self.header_len = len(hb)
+        self.rgb_len = self.width * self.height * 3
+        self.ppm_buf = (ctypes.c_uint8 * (self.header_len + self.rgb_len))()
+        ctypes.memmove(self.ppm_buf, hb, self.header_len)
+        self.rgb_ptr = ctypes.cast(ctypes.byref(self.ppm_buf, self.header_len), ctypes.POINTER(ctypes.c_uint8))
+        self.root.geometry(f"{self.root.winfo_screenwidth()}x{self.root.winfo_screenheight()}+0+0")
+        self.canvas.config(width=self.width, height=self.height)
+        self.photo = tk.PhotoImage(width=self.width, height=self.height)
+        self.canvas.itemconfigure(self.image_item, image=self.photo)
+        self.canvas.coords(self.hud_top, 10, 10, self.width - 10, 74)
 
     def _toggle_fs(self) -> None:
         self.fullscreen = not self.fullscreen
@@ -193,9 +239,7 @@ class PtrcGameCollisionLiveViewer:
             rc = self.lib.ptrc_gc_render_rgb24(ctypes.byref(self.world), self.width, self.height, self.rgb_ptr)
             t_rend = time.perf_counter()
 
-            new_photo = tk.PhotoImage(width=self.width, height=self.height, data=bytes(self.ppm_buf))
-            self.canvas.itemconfigure(self.image_item, image=new_photo)
-            self.photo = new_photo
+            self.photo.configure(data=bytes(self.ppm_buf))
 
             phys_ms = ((t_phys - t0) * 1000.0) / self.steps_per_frame
             rend_ms = (t_rend - t_phys) * 1000.0
@@ -207,7 +251,7 @@ class PtrcGameCollisionLiveViewer:
             self.canvas.itemconfigure(
                 self.hud_top_txt,
                 text=(
-                    f"ZEIT:{elapsed:06.1f}s | TICK:{w.sim.takt_counter:,} | KRISTALLE:{w.active_crystal_nodes:,} | "
+                    f"TIME:{elapsed:06.1f}s | TICK:{w.sim.takt_counter:,} | CRYSTALS:{w.active_crystal_nodes:,} | "
                     f"ENG:{w.sim.assigned_engines}/8 | C11-PHYS:{phys_ms:.2f}ms | ZBUF:{rend_ms:.1f}ms | C11-MAX:{c_fps:.1f} FPS"
                 ),
             )
@@ -216,19 +260,19 @@ class PtrcGameCollisionLiveViewer:
                 self.hud_bot_txt,
                 text=(
                     f"TOTAL COLLISIONS:{w.total_collisions:,} | RIGID PYRAMID:{w.rigid_pyramid_hits:,} | "
-                    f"RIGID SPHERE:{w.rigid_sphere_hits:,} | PARTICLES:{w.particle_collisions:,} | "
+                    f"RIGID SPHERE:{w.rigid_sphere_hits:,} | CLUSTER-COL:{w.particle_collisions:,} | "
                     f"TUNNELING:{w.tunneling_escapes} | HASH:0x{w.lockstep_state_hash:016X} [{stall_info}]"
                 ),
             )
         if not self.closing:
             elapsed_ms = int((time.perf_counter() - t0) * 1000.0)
-            delay_ms = max(2, 16 - elapsed_ms)
+            delay_ms = 1
             self.after_id = self.root.after(delay_ms, self.update_loop)
 
-    def close(self) -> None:
-        self.lib.ptrc_gc_wipe(ctypes.byref(self.world))
-        self.tmp_dir.cleanup()
+    def close(self, _e=None) -> None:
         self.closing = True
+        sys.stdout.flush()
+        os._exit(0)
         if self.after_id is not None:
             try:
                 self.root.after_cancel(self.after_id)
@@ -241,6 +285,10 @@ class PtrcGameCollisionLiveViewer:
         self.after_id = self.root.after(5, self.update_loop)
         self.root.mainloop()
         return 0
+
+
+signal.signal(signal.SIGINT, lambda *_: os._exit(0))
+signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
 
 
 def main() -> int:
