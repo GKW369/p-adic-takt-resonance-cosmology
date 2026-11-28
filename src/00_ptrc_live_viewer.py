@@ -26,6 +26,8 @@ und automatischer int32-GPU/CPU-Erkennung.
 from __future__ import annotations
 
 import os
+import signal
+import sys
 
 import ctypes
 import sys
@@ -106,8 +108,11 @@ class PtrcFullHdLiveObserver:
         self.root.bind("<r>", self.reset_universe)
         self.root.bind("<R>", self.reset_universe)
         self.root.bind("<f>", self.toggle_fullscreen)
+        self.root.bind("<g>", self.toggle_geometry)
+        self.root.bind("<G>", self.toggle_geometry)
         self.root.bind("<F>", self.toggle_fullscreen)
-        self.root.bind("<Escape>", self.close)
+        self.root.bind_all("<Escape>", self.close)
+        self.root.bind_all("<q>", self.close)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
 
     def speed_up(self, _event: tk.Event | None = None) -> None:
@@ -123,6 +128,9 @@ class PtrcFullHdLiveObserver:
         else:
             self.paused = False
             self.paused_total += time.perf_counter() - self.pause_started
+
+    def toggle_geometry(self, _event=None) -> None:
+        self.ctx.tunnel_geometry_mode = 1 if self.ctx.tunnel_geometry_mode == 0 else 0
 
     def toggle_fullscreen(self, _event: tk.Event | None = None) -> None:
         self.fullscreen = not self.fullscreen
