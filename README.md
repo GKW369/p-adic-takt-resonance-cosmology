@@ -201,3 +201,11 @@ Für Nutzer und Vertragspartner mit Sitz in der Bundesrepublik Deutschland oder 
 2. **Haftungsausschluss bei unentgeltlicher Bereitstellung:** Soweit diese Software unentgeltlich unter den Bedingungen der GNU AGPLv3 genutzt wird, handelt es sich rechtlich um eine Schenkung. Gemäß § 521 BGB haftet der Autor hierbei ausschließlich für **Vorsatz und grobe Fahrlässigkeit**. Die Haftung für leichte Fahrlässigkeit, Folgeschäden, Datenverlust, Systemanomalien, Hardwareschäden oder entgangenen Gewinn ist vollständig und bedingungslos ausgeschlossen.
 3. **Gesetzliche Haftungsbegrenzung:** In allen anderen Fällen (z. B. bei individuellen Forschungsvereinbarungen) ist die Haftung für leicht fahrlässige Pflichtverletzungen ausgeschlossen, sofern diese keine vertragswesentlichen Pflichten (Kardinalpflichten), Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit oder ausdrückliche Garantien betreffen.
 4. **Keine Zusicherung:** Es werden keine Garantien für die Marktreife, Fehlerfreiheit oder Funktion in kritischen oder sicherheitsrelevanten Systemen übernommen. Die vollständige Validierung, das Testen und ein risiko-freies Sandboxing in einer isolierten Laufzeitumgebung obliegen einzig und allein der ausführenden Entität.
+
+## What's New in v4.6.0 (Zero-FPU & Real-Time Collision Update)
+
+* **`embedded/light_universe_ai/`**: Self-learning 144-facet policy and collision-avoidance AI (`Z^3 \ {0}`, 0 floats, 0 `malloc`).
+* **Persistent 8-Thread Worker Pool & OpenCL `int32` GPU Backend**: Up to **181.9M space-crystal updates/s** (`2.14 ms/tick` for `390,000` space crystals) and **80 – 110.4 FPS** in the Full-HD software Z-buffer (`1920×1080`, `0x00`-free) on dual-core x86 hardware.
+* **Dedicated Video & Benchmark Showcases**:
+  * `PYTHONPATH=src python3 src/00_video_showcase_collision.py` (Terminal telemetry benchmark)
+  * `PYTHONPATH=src python3 src/00_video_sphere_cone.py` (5-stage deterministic lockstep & zero-tunneling audit for the hollow-sphere cavity with automatic Full-HD live launch)
