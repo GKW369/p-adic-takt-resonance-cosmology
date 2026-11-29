@@ -47,13 +47,13 @@ extern "C" {
 #define PTRC_TUNNEL_HALF_Y          540
 #define PTRC_TUNNEL_HALF_Z          1660
 
-#define PTRC_PYRAMID_CENTER_X       (-320)
+#define PTRC_PYRAMID_CENTER_X       (-540)
 #define PTRC_PYRAMID_CENTER_Z       55
 #define PTRC_PYRAMID_HALF_BASE      192
 #define PTRC_PYRAMID_HEIGHT         540
 #define PTRC_PYRAMID_ROT_CYCLE      3288U
 
-#define PTRC_SPHERE_CENTER_X        320
+#define PTRC_SPHERE_CENTER_X        (-40)
 #define PTRC_SPHERE_CENTER_Y        (-170)
 #define PTRC_SPHERE_CENTER_Z        5
 #define PTRC_SPHERE_RADIUS          230
@@ -112,6 +112,7 @@ int  ptrc_gfx_step_takt(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_evaluate_observer_sync(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_render_observer_rgb24(ptrc_gfx_ctx_t *ctx, uint32_t width, uint32_t height, uint8_t *rgb_out);
+int  ptrc_x11_present_rgb24(uint64_t window_xid, uint32_t width, uint32_t height, const uint8_t *rgb_in);
 void ptrc_gfx_wipe(ptrc_gfx_ctx_t *ctx);
 
 #ifdef __cplusplus
