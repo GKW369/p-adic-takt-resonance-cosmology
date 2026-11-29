@@ -61,3 +61,13 @@ chmod +x embedded/game_collision/verify_ptrc_collision.sh
 # 2. Launch Full-HD Game-Collision Live Showcase (with real-time hit counters & lockstep hash)
 python3 src/00_ptrc_game_collision_live.py
 ```
+
+## 6. Current Benchmarks & Video Showcases (v4.6.0)
+
+* **Throughput (Acer Aspire E1-570, x86_64, 4 Threads, 0 Floats):**
+  * **Physics & Collision Tick:** `2.14 – 2.62 ms/tick` across `30,000` clusters (`390,000` space crystals) = **up to 181.9 million space-crystal updates per second**.
+  * **Full-HD Software Z-Buffer (`1920×1080`, `0x00`-free):** **80 – 110.4 FPS** in sphere-cone cavity mode (`Mode 2`) with **0 tunneling escapes**.
+* **Continuous Cluster Interaction Counter (`CLUSTER-COL`):** Tracks sustained cluster-to-cluster interactions alongside rigid-body impacts (`rigid_pyramid_hits`, `rigid_sphere_hits`) without saturation clamping.
+* **Dedicated Benchmark & Showcase Entry Points:**
+  * `PYTHONPATH=src python3 src/00_video_showcase_collision.py` (Terminal telemetry benchmark)
+  * `PYTHONPATH=src python3 src/00_video_sphere_cone.py` (5-stage lockstep & zero-tunneling self-test for `Mode 2` with immediate Full-HD live launch)
