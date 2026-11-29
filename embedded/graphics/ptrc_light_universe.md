@@ -1,9 +1,26 @@
+<!--
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# LICENSE & LIABILITY NOTICE:
+# Academic, non-commercial research and evaluation is permitted strictly under 
+# the terms of the GNU Affero General Public License version 3 (AGPLv3).
+# For the complete, unedited license text see: https://gnu.org
+#
+# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
+# integration requires a separate, individually negotiated commercial infrastructure 
+# waiver issued directly by the author.
+#
+# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
+# ==============================================================================
+-->
+
 # pTRC Light Universe — Discrete 1-Bit Integer Physics & Observer Graphics (`v4.6.0`)
 
 **144-Facet Crystal Anisotropy, Supercompact 1+12 Space Lattice & Adaptive Multi-Engine Windtunnel**  
-Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.  
-License: GNU Affero General Public License v3.0 (AGPL-3.0).
-
 ---
 
 ## 1. Architectural Overview (`v4.6.0`)
@@ -80,3 +97,11 @@ Each observer cluster is dynamically allocated the required number of parallel p
 python3 src/00_benchmark_ptrc_graphics.py --seconds 60
 python3 src/00_ptrc_live_viewer.py
 ```
+
+## 6. Performance Architecture & Optical Pipeline (v4.6.0)
+
+* **Persistent 8-Thread Worker Pool (`ptrc_pr`):** Eliminates per-tick and per-band POSIX thread creation overhead, reducing Full-HD software Z-buffer latency on dual-core x86 CPUs to **~7.9 – 24.2 ms** (**~40 – 110 FPS**).
+* **Thread-Local Arena Memory (`_Thread_local`):** Replaces 384 KB per-thread stack allocations with persistent `65,536`-slot occupancy arenas.
+* **OpenCL `int32` GPU Kernel (`ptrc_k`):** Runtime-compiled pure-integer GPU kernel (0 `float`, 0 `double`) for OpenCL 1.2 devices with automatic bit-identical CPU fallback.
+* **Equidistant 64-Step Circle Quadrature & Observer Backface Culling:** Renders curved surfaces (hollow crystal sphere with parabolic cavity) via a 65-entry integer quarter-circle table (`PTRC_Q64`) with FCC meridian staggering and observer-coupled backface culling without quadrant seams.
+* **Consistent Z-Depth Attenuation:** All 3D primitives (pyramid including base plate, spheres, and wind tunnel) are shaded strictly by relative Z-depth (brighter in front, smoothly attenuating toward the rear).
