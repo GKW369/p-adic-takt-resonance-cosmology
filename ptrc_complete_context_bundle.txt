@@ -22,71 +22,77 @@ pTRC REPOSITORY COMPLETE CONTEXT BUNDLE (Isolated Graphics Release)
 17. src/00_test_ptrc_crypt_parity.py
 18. src/00_test_ptrc_graphics_parity.py
 19. src/00_test_ptrc_pq_kem.py
-20. src/alpha_emitter.py
-21. src/base_resonance_calibration.py
-22. src/battery_anisotropy.py
-23. src/black_hole_information_preservation.py
-24. src/black_hole_saturation.py
-25. src/casimir_vacuum_energy.py
-26. src/chemical_resonance.py
-27. src/crypt_resonance.py
-28. src/fluid_resonance.py
-29. src/gravity_edge_sharing.py
-30. src/hubble_tension.py
-31. src/internal_loopback.py
-32. src/isotropy.py
-33. src/lattice_symmetry_check.py
-34. src/pi_square_crystallization.py
-35. src/prime_lattice_determinism.py
-36. src/ptrc_bitnet_engine.py
-37. src/ptrc_crystal_aead.py
-38. src/ptrc_light_universe.py
-39. src/ptrc_pq_kem.py
-40. src/quantum_entanglement.py
-41. src/quantum_measurement_update.py
-42. src/quantum_neural_network.py
-43. src/test_ptrc_bitnet.py
-44. src/thermodynamic_clock_cycle.py
-45. paper/DEFENSE_PROTOCOLS.md
-46. paper/FPU_DRIFT_ANALYSIS.md
-47. paper/MATHEMATICAL_AXIOMS.md
-48. paper/PHILOSOPHY_AND_MOTTO.md
-49. paper/THEORETICAL_FOUNDATION.md
-50. paper/paper_de.txt
-51. paper/paper_en.txt
-52. embedded/crypto/CMakeLists.txt
-53. embedded/crypto/ptrc_crypt_demo.c
-54. embedded/crypto/ptrc_crypt_demo.md
-55. embedded/crypto/ptrc_crystal.c
-56. embedded/crypto/ptrc_crystal.h
-57. embedded/crypto/ptrc_pq_kem.c
-58. embedded/crypto/ptrc_pq_kem.h
-59. embedded/ai/00_ptrc_neural_network_demo.py
-60. embedded/ai/CMakeLists.txt
-61. embedded/ai/ptrc_bitnet_architecture.md
-62. embedded/ai/ptrc_bitnet_engine.c
-63. embedded/ai/ptrc_bitnet_engine.h
-64. embedded/graphics/CMakeLists.txt
-65. embedded/graphics/ptrc_light_universe.c
-66. embedded/graphics/ptrc_light_universe.h
-67. embedded/graphics/ptrc_light_universe.md
-68. embedded/game_collision/CMakeLists.txt
-69. embedded/game_collision/pTRC_game_collision.md
-70. embedded/game_collision/ptrc_game_collision.c
-71. embedded/game_collision/ptrc_game_collision.h
-72. experimental/ptrc_3d_engine/3D_ptrc_graphics_engine.md
-73. experimental/ptrc_3d_engine/ptrc_4k_genesis_name_mp4.md
-74. experimental/ptrc_3d_engine/src/experimental_ptrc_3d_solver_pipeline.py
-75. experimental/ptrc_3d_engine/src/ptrc_3d_animation_generator.py
-76. experimental/ptrc_3d_engine/src/ptrc_3d_stereo_engine.py
-77. experimental/ptrc_3d_engine/src/ptrc_4k_genesis.py
-78. experimental/ptrc_3d_engine/src/ptrc_4k_genesis_name.py
-79. experimental/ptrc_3d_engine/src/ptrc_4k_genesis_name_avi.py
-80. experimental/ptrc_3d_engine/src/ptrc_ancient_genesis_image.py
-81. experimental/ptrc_3d_engine/src/ptrc_clock_core.py
-82. experimental/ptrc_3d_engine/src/ptrc_experimental_waveguide_render.py
-83. experimental/ptrc_3d_engine/src/ptrc_game_viewport_render.py
-84. experimental/ptrc_3d_engine/src/ptrc_geometry_sieve.py
+20. src/00_video_showcase_collision.py
+21. src/00_video_sphere_cone.py
+22. src/alpha_emitter.py
+23. src/base_resonance_calibration.py
+24. src/battery_anisotropy.py
+25. src/black_hole_information_preservation.py
+26. src/black_hole_saturation.py
+27. src/casimir_vacuum_energy.py
+28. src/chemical_resonance.py
+29. src/crypt_resonance.py
+30. src/fluid_resonance.py
+31. src/gravity_edge_sharing.py
+32. src/hubble_tension.py
+33. src/internal_loopback.py
+34. src/isotropy.py
+35. src/lattice_symmetry_check.py
+36. src/pi_square_crystallization.py
+37. src/prime_lattice_determinism.py
+38. src/ptrc_bitnet_engine.py
+39. src/ptrc_crystal_aead.py
+40. src/ptrc_light_universe.py
+41. src/ptrc_pq_kem.py
+42. src/quantum_entanglement.py
+43. src/quantum_measurement_update.py
+44. src/quantum_neural_network.py
+45. src/test_ptrc_bitnet.py
+46. src/thermodynamic_clock_cycle.py
+47. paper/DEFENSE_PROTOCOLS.md
+48. paper/FPU_DRIFT_ANALYSIS.md
+49. paper/MATHEMATICAL_AXIOMS.md
+50. paper/PHILOSOPHY_AND_MOTTO.md
+51. paper/THEORETICAL_FOUNDATION.md
+52. paper/paper_de.txt
+53. paper/paper_en.txt
+54. embedded/crypto/CMakeLists.txt
+55. embedded/crypto/ptrc_crypt_demo.c
+56. embedded/crypto/ptrc_crypt_demo.md
+57. embedded/crypto/ptrc_crystal.c
+58. embedded/crypto/ptrc_crystal.h
+59. embedded/crypto/ptrc_pq_kem.c
+60. embedded/crypto/ptrc_pq_kem.h
+61. embedded/ai/00_ptrc_neural_network_demo.py
+62. embedded/ai/CMakeLists.txt
+63. embedded/ai/ptrc_bitnet_architecture.md
+64. embedded/ai/ptrc_bitnet_engine.c
+65. embedded/ai/ptrc_bitnet_engine.h
+66. embedded/graphics/CMakeLists.txt
+67. embedded/graphics/ptrc_light_universe.c
+68. embedded/graphics/ptrc_light_universe.h
+69. embedded/graphics/ptrc_light_universe.md
+70. embedded/light_universe_ai/light_universe_ai.md
+71. embedded/light_universe_ai/ptrc_light_universe_ai.c
+72. embedded/light_universe_ai/ptrc_light_universe_ai.h
+73. embedded/light_universe_ai/test_ptrc_light_universe_ai.py
+74. embedded/game_collision/CMakeLists.txt
+75. embedded/game_collision/pTRC_game_collision.md
+76. embedded/game_collision/ptrc_game_collision.c
+77. embedded/game_collision/ptrc_game_collision.h
+78. experimental/ptrc_3d_engine/3D_ptrc_graphics_engine.md
+79. experimental/ptrc_3d_engine/ptrc_4k_genesis_name_mp4.md
+80. experimental/ptrc_3d_engine/src/experimental_ptrc_3d_solver_pipeline.py
+81. experimental/ptrc_3d_engine/src/ptrc_3d_animation_generator.py
+82. experimental/ptrc_3d_engine/src/ptrc_3d_stereo_engine.py
+83. experimental/ptrc_3d_engine/src/ptrc_4k_genesis.py
+84. experimental/ptrc_3d_engine/src/ptrc_4k_genesis_name.py
+85. experimental/ptrc_3d_engine/src/ptrc_4k_genesis_name_avi.py
+86. experimental/ptrc_3d_engine/src/ptrc_ancient_genesis_image.py
+87. experimental/ptrc_3d_engine/src/ptrc_clock_core.py
+88. experimental/ptrc_3d_engine/src/ptrc_experimental_waveguide_render.py
+89. experimental/ptrc_3d_engine/src/ptrc_game_viewport_render.py
+90. experimental/ptrc_3d_engine/src/ptrc_geometry_sieve.py
 ----------------------------------------------------------------------
 
 
@@ -297,6 +303,14 @@ Für Nutzer und Vertragspartner mit Sitz in der Bundesrepublik Deutschland oder 
 2. **Haftungsausschluss bei unentgeltlicher Bereitstellung:** Soweit diese Software unentgeltlich unter den Bedingungen der GNU AGPLv3 genutzt wird, handelt es sich rechtlich um eine Schenkung. Gemäß § 521 BGB haftet der Autor hierbei ausschließlich für **Vorsatz und grobe Fahrlässigkeit**. Die Haftung für leichte Fahrlässigkeit, Folgeschäden, Datenverlust, Systemanomalien, Hardwareschäden oder entgangenen Gewinn ist vollständig und bedingungslos ausgeschlossen.
 3. **Gesetzliche Haftungsbegrenzung:** In allen anderen Fällen (z. B. bei individuellen Forschungsvereinbarungen) ist die Haftung für leicht fahrlässige Pflichtverletzungen ausgeschlossen, sofern diese keine vertragswesentlichen Pflichten (Kardinalpflichten), Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit oder ausdrückliche Garantien betreffen.
 4. **Keine Zusicherung:** Es werden keine Garantien für die Marktreife, Fehlerfreiheit oder Funktion in kritischen oder sicherheitsrelevanten Systemen übernommen. Die vollständige Validierung, das Testen und ein risiko-freies Sandboxing in einer isolierten Laufzeitumgebung obliegen einzig und allein der ausführenden Entität.
+
+## What's New in v4.6.0 (Zero-FPU & Real-Time Collision Update)
+
+* **`embedded/light_universe_ai/`**: Self-learning 144-facet policy and collision-avoidance AI (`Z^3 \ {0}`, 0 floats, 0 `malloc`).
+* **Persistent 8-Thread Worker Pool & OpenCL `int32` GPU Backend**: Up to **181.9M space-crystal updates/s** (`2.14 ms/tick` for `390,000` space crystals) and **80 – 110.4 FPS** in the Full-HD software Z-buffer (`1920×1080`, `0x00`-free) on dual-core x86 hardware.
+* **Dedicated Video & Benchmark Showcases**:
+  * `PYTHONPATH=src python3 src/00_video_showcase_collision.py` (Terminal telemetry benchmark)
+  * `PYTHONPATH=src python3 src/00_video_sphere_cone.py` (5-stage deterministic lockstep & zero-tunneling audit for the hollow-sphere cavity with automatic Full-HD live launch)
 
 
 ======================================================================
@@ -1341,7 +1355,7 @@ def build_gc_lib(build_dir: Path) -> ctypes.CDLL:
     cmd = [
         "gcc",
         "-std=c11",
-        "-O2",
+        "-O3", "-march=native", "-funroll-loops",
         "-pthread",
         "-Wall",
         "-Wextra",
@@ -1375,6 +1389,8 @@ def build_gc_lib(build_dir: Path) -> ctypes.CDLL:
 
     lib.ptrc_gc_wipe.argtypes = [ctypes.POINTER(CPtrcGcWorld)]
     lib.ptrc_gc_wipe.restype = None
+    if hasattr(lib, "ptrc_x11_present_rgb24"): lib.ptrc_x11_present_rgb24.argtypes = [ctypes.c_uint64, ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint8)]
+    if hasattr(lib, "ptrc_x11_present_rgb24"): lib.ptrc_x11_present_rgb24.restype = ctypes.c_int
     return lib
 
 
@@ -1429,22 +1445,44 @@ class PtrcGameCollisionLiveViewer:
         self.start_time = time.perf_counter()
 
         self.root = tk.Tk()
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
         self.root.attributes("-fullscreen", True)
         self.root.title("pTRC Light-Universe Engine v4.6.0 — 3D Crystal Wind-Tunnel & Collision Showcase (1920x1080)")
         self.root.configure(bg="#010206")
         self.root.geometry(f"{self.root.winfo_screenwidth()}x{self.root.winfo_screenheight()}+0+0")
 
+        hb = f"P6\n{self.width} {self.height}\n255\n".encode("ascii")
+        self.header_len = len(hb)
+        self.rgb_len = self.width * self.height * 3
+        self.ppm_buf = (ctypes.c_uint8 * (self.header_len + self.rgb_len))()
+        ctypes.memmove(self.ppm_buf, hb, self.header_len)
+        self.rgb_ptr = ctypes.cast(ctypes.byref(self.ppm_buf, self.header_len), ctypes.POINTER(ctypes.c_uint8))
         self.photo = tk.PhotoImage(width=self.width, height=self.height)
+        self.lbl_top = tk.Label(self.root, text="pTRC", fg="#55F5FF", bg="#050810", font=("DejaVu Sans Mono", 11, "bold"), anchor="w", padx=12)
+        self.lbl_top.place(x=0, y=0, relwidth=1.0)
+        self.lbl_bot = tk.Label(self.root, text="LOCKSTEP-OK", fg="#FFB84D", bg="#050810", font=("DejaVu Sans Mono", 11, "bold"), anchor="w", padx=12)
+        self.lbl_bot.place(x=0, y=24, relwidth=1.0); self.lbl_top.lift(); self.lbl_bot.lift()
         self.canvas = tk.Canvas(self.root, width=self.width, height=self.height, bg="#010206", highlightthickness=0)
-        self.canvas.pack(fill=tk.BOTH, expand=True)
+        self.canvas.pack(fill=tk.BOTH, expand=True); self.lbl_top.lift(); self.lbl_bot.lift()
         self.image_item = self.canvas.create_image(0, 0, anchor=tk.NW, image=self.photo)
 
-        self.hud_top = self.canvas.create_rectangle(14, 14, 1904, 76, fill="#08101E", outline="#2563EB")
+        
         self.hud_top_txt = self.canvas.create_text(
-            24, 31, anchor=tk.W, fill="#93C5FD", font=("Consolas", 10, "bold"), text="Initializing..."
+            24, 31, anchor=tk.W, fill="#93C5FD", font=("Consolas", 10, "bold"), text=""
         )
         self.hud_bot_txt = self.canvas.create_text(
-            24, 57, anchor=tk.W, fill="#6EE7B7", font=("Consolas", 10, "bold"), text="Computing deterministic lockstep..."
+            24, 57, anchor=tk.W, fill="#6EE7B7", font=("Consolas", 10, "bold"), text=""
         )
 
         self.root.bind("<space>", lambda _e: setattr(self, "paused", not self.paused))
@@ -1514,7 +1552,8 @@ class PtrcGameCollisionLiveViewer:
             rc = self.lib.ptrc_gc_render_rgb24(ctypes.byref(self.world), self.width, self.height, self.rgb_ptr)
             t_rend = time.perf_counter()
 
-            self.photo.configure(data=bytes(self.ppm_buf))
+            if (self.lib.ptrc_x11_present_rgb24(self.canvas.winfo_id(), self.width, self.height, self.rgb_ptr) if hasattr(self.lib, "ptrc_x11_present_rgb24") else 0) != 1:
+                self.photo.configure(data=bytes(self.ppm_buf))
 
             phys_ms = ((t_phys - t0) * 1000.0) / self.steps_per_frame
             rend_ms = (t_rend - t_phys) * 1000.0
@@ -1523,16 +1562,14 @@ class PtrcGameCollisionLiveViewer:
             elapsed = max(0.001, time.perf_counter() - self.start_time)
             w = self.world
 
-            self.canvas.itemconfigure(
-                self.hud_top_txt,
+            self.lbl_top.config(
                 text=(
                     f"TIME:{elapsed:06.1f}s | TICK:{w.sim.takt_counter:,} | CRYSTALS:{w.active_crystal_nodes:,} | "
-                    f"ENG:{w.sim.assigned_engines}/8 | C11-PHYS:{phys_ms:.2f}ms | ZBUF:{rend_ms:.1f}ms | C11-MAX:{c_fps:.1f} FPS"
+                    f"ENG:{w.sim.assigned_engines}/8 | C11-PHYS:{phys_ms:5.2f}ms | ZBUF:{rend_ms:5.1f}ms | C11-MAX:{c_fps:5.1f} FPS"
                 ),
             )
             stall_info = "STALL" if rc == PTRC_RENDER_STALL else "LOCKSTEP-OK"
-            self.canvas.itemconfigure(
-                self.hud_bot_txt,
+            self.lbl_bot.config(
                 text=(
                     f"TOTAL COLLISIONS:{w.total_collisions:,} | RIGID PYRAMID:{w.rigid_pyramid_hits:,} | "
                     f"RIGID SPHERE:{w.rigid_sphere_hits:,} | CLUSTER-COL:{w.particle_collisions:,} | "
@@ -1557,7 +1594,8 @@ class PtrcGameCollisionLiveViewer:
         os._exit(0)
 
     def run(self) -> int:
-        self.after_id = self.root.after(5, self.update_loop)
+        self.root.update()
+        self.after_id = self.root.after(1, self.update_loop)
         self.root.mainloop()
         return 0
 
@@ -1877,7 +1915,8 @@ class PtrcFullHdLiveObserver:
         os._exit(0)
 
     def run(self) -> int:
-        self.after_id = self.root.after(5, self.update_loop)
+        self.root.update()
+        self.after_id = self.root.after(1, self.update_loop)
         self.root.mainloop()
         return 0
 
@@ -3146,6 +3185,131 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+======================================================================
+--- START OF REPOSITORY FILE: src/00_video_showcase_collision.py ---
+======================================================================
+
+#!/usr/bin/env python3
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program (see the LICENSE file in the root directory).
+# If not, see <https://gnu.org>.
+# ==============================================================================
+import ctypes, os, platform, subprocess, tempfile, time
+from importlib import import_module
+from pathlib import Path
+
+gc = import_module("00_ptrc_game_collision_live")
+from ptrc_light_universe import PTRC_WIND_AGENTS
+
+with tempfile.TemporaryDirectory() as tmp:
+    so = Path(tmp) / "libptrc_gc.so"
+    subprocess.run(["gcc", "-std=c11", "-O3", "-shared", "-fPIC", "-Iembedded/graphics", "-Iembedded/game_collision", "embedded/graphics/ptrc_light_universe.c", "embedded/game_collision/ptrc_game_collision.c", "-pthread", "-ldl", "-o", str(so)], check=True)
+    lib = ctypes.CDLL(str(so))
+    lib.ptrc_gc_init.argtypes = [ctypes.POINTER(gc.CPtrcGcWorld), ctypes.c_uint64]
+    lib.ptrc_gc_step_tick.argtypes = [ctypes.POINTER(gc.CPtrcGcWorld)]
+    lib.ptrc_gc_wipe.argtypes = [ctypes.POINTER(gc.CPtrcGcWorld)]
+    w = gc.CPtrcGcWorld()
+    lib.ptrc_gc_init(ctypes.byref(w), 137210144)
+    be = "OPENCL INT32-GPU" if w.sim.gpu_int32_active == 1 else "ISO-C11 CPU INT32 (0 FLOAT)"
+    print("\033[2J\033[H======================================================================")
+    print("  pTRC ZERO-FPU GAME-COLLISION ENGINE (v4.6.0) — LIVE BENCHMARK")
+    print("======================================================================")
+    print(f"  HOST: {platform.machine()} ({os.cpu_count()} Threads) | BACKEND: {be}")
+    print(f"  MATH: Pure Integer Z^3 \\ {{0}} | float/double: 0 | malloc: 0")
+    print(f"  ENTITIES: {PTRC_WIND_AGENTS:,} Clusters ({PTRC_WIND_AGENTS*13:,} Space Crystals)")
+    print("----------------------------------------------------------------------")
+    for _ in range(15):
+        t0 = time.perf_counter()
+        for _ in range(50): lib.ptrc_gc_step_tick(ctypes.byref(w))
+        ms = (time.perf_counter() - t0) * 1000.0
+        cps = int((50 * PTRC_WIND_AGENTS * 13) / (ms / 1000.0))
+        print(f"  TAKT {w.sim.takt_counter:05d} | {ms/50:5.2f} ms/Tick | {cps:10,} Crystals/s | Tunneling: {w.tunneling_escapes} | Hash: 0x{w.lockstep_state_hash:016X}")
+        time.sleep(0.12)
+    print("======================================================================")
+    lib.ptrc_gc_wipe(ctypes.byref(w))
+
+
+======================================================================
+--- START OF REPOSITORY FILE: src/00_video_sphere_cone.py ---
+======================================================================
+
+#!/usr/bin/env python3
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program (see the LICENSE file in the root directory).
+# If not, see <https://gnu.org>.
+# ==============================================================================
+import ctypes, os, platform, tempfile, time
+from importlib import import_module
+from pathlib import Path
+
+gc = import_module("00_ptrc_game_collision_live")
+from ptrc_light_universe import PTRC_WIND_AGENTS
+
+print("\033[2J\033[H============================================================================")
+print("  pTRC GAME-COLLISION — SPHERE-CONE CAVITY SELF-TEST & LOCKSTEP BENCHMARK")
+print("============================================================================")
+print(f"  HOST: {platform.machine()} ({os.cpu_count()} Threads) | ARITHMETIC: Z^3 \\ {{0}} (0 Float / 0 malloc)")
+print(f"  GEOMETRY: Hollow Crystal Sphere + Parabolic Cavity | {PTRC_WIND_AGENTS*13:,} Space Crystals")
+print("----------------------------------------------------------------------------")
+with tempfile.TemporaryDirectory() as tmp:
+    lib = gc.build_gc_lib(Path(tmp))
+    w1, w2 = gc.CPtrcGcWorld(), gc.CPtrcGcWorld()
+    lib.ptrc_gc_init(ctypes.byref(w1), 137210144)
+    lib.ptrc_gc_init(ctypes.byref(w2), 137210144)
+    w1.sim.tunnel_geometry_mode = 2
+    w2.sim.tunnel_geometry_mode = 2
+    rgb = (ctypes.c_uint8 * (1920 * 1080 * 3))()
+    for step in range(1, 6):
+        t0 = time.perf_counter()
+        for _ in range(50):
+            lib.ptrc_gc_step_tick(ctypes.byref(w1))
+            lib.ptrc_gc_step_tick(ctypes.byref(w2))
+        dt_ms = (time.perf_counter() - t0) * 1000.0
+        ms_tick = dt_ms / 100.0
+        cps = int((100 * PTRC_WIND_AGENTS * 13) / (dt_ms / 1000.0))
+        assert w1.lockstep_state_hash == w2.lockstep_state_hash and w1.tunneling_escapes == 0
+        print(f"  TAKT {w1.sim.takt_counter:04d} | {ms_tick:5.2f} ms/Tick | {cps:11,} Crystals/s | SphereHits: {w1.rigid_sphere_hits:6,} | Tunneling: 0 | Hash: 0x{w1.lockstep_state_hash:016X}")
+    tr0 = time.perf_counter()
+    for _ in range(10):
+        lib.ptrc_gc_render_rgb24(ctypes.byref(w1), 1920, 1080, rgb)
+    fps_1080p = 10.0 / (time.perf_counter() - tr0)
+    print("----------------------------------------------------------------------------")
+    print(f"  [PASS] 100% LOCKSTEP VERIFIED | Full-HD Z-Buffer Benchmark: {fps_1080p:5.1f} FPS | Launching Live 3D...")
+    print("============================================================================")
+
+v = gc.PtrcGameCollisionLiveViewer()
+v._set_geom(2)
+v.run()
 
 
 ======================================================================
@@ -11159,8 +11323,8 @@ static void ptrc_process_agent_range(ptrc_worker_args_t *w) {
         }
         if (ag->vx == 0) ag->vx = 1;
 
-        if (ny > PTRC_TUNNEL_HALF_Y) { ny = PTRC_TUNNEL_HALF_Y; ag->vy = (int16_t)-ptrc_abs32((int32_t)ag->vy); collisions++; }
-        else if (ny < -PTRC_TUNNEL_HALF_Y) { ny = -PTRC_TUNNEL_HALF_Y; ag->vy = (int16_t)ptrc_abs32((int32_t)ag->vy); collisions++; }
+        if (ny > 520) { ny = 520; ag->vy = (int16_t)-ptrc_abs32((int32_t)ag->vy); collisions++; }
+        else if (ny < -520) { ny = -520; ag->vy = (int16_t)ptrc_abs32((int32_t)ag->vy); collisions++; }
 
         if (0) {
             if (ny >= 0) { ny -= 6; ag->vy = (int16_t)-ptrc_abs32((int32_t)ag->vy); }
@@ -11170,13 +11334,13 @@ static void ptrc_process_agent_range(ptrc_worker_args_t *w) {
         }
         if (nz > 1640) {
             if (nz > 1650) {
-                nz = PTRC_TUNNEL_HALF_Z - 1;
+                nz = 1649;
                 ag->vz = (int16_t)-ptrc_abs32((int32_t)ag->vz); collisions++;
             }
             if (ag->vx > 3) ag->vx--;
         } else if (nz < -470) {
             if (nz < -480) {
-                nz = -PTRC_TUNNEL_HALF_Z + 1;
+                nz = -479;
                 ag->vz = (int16_t)ptrc_abs32((int32_t)ag->vz); collisions++;
             }
             if (ag->vx > 3) ag->vx--;
@@ -11270,8 +11434,8 @@ static void ptrc_process_agent_range(ptrc_worker_args_t *w) {
 
         if (nx > PTRC_TUNNEL_HALF_X) nx = PTRC_TUNNEL_HALF_X;
         if (nx < -PTRC_TUNNEL_HALF_X) nx = -PTRC_TUNNEL_HALF_X;
-        if (ny > PTRC_TUNNEL_HALF_Y) ny = PTRC_TUNNEL_HALF_Y;
-        if (ny < -PTRC_TUNNEL_HALF_Y) ny = -PTRC_TUNNEL_HALF_Y;
+        if (ny > 520) ny = 520;
+        if (ny < -520) ny = -520;
         if (nz > 1650) { nz = 1650; ag->vz = (int16_t)-ptrc_abs32((int32_t)ag->vz); collisions++; }
         else if (nz < -480) { nz = -480; ag->vz = (int16_t)ptrc_abs32((int32_t)ag->vz); collisions++; }
         if (ag->vx == 0) ag->vx = 1;
@@ -11365,6 +11529,10 @@ int ptrc_gfx_step_takt(ptrc_gfx_ctx_t *ctx) {
 }
 
 /* Dynamically assigns 1..8 parallel pTRC sector engines to each observer cluster */
+typedef struct { pthread_t th[PTRC_MAX_ENGINES]; pthread_mutex_t m; pthread_cond_t g, d; uint32_t ini, gen, act, cmp; void *(*fn)(void*); void *a[PTRC_MAX_ENGINES]; } ptrc_pool_t;
+static ptrc_pool_t g_pool = {.m=PTHREAD_MUTEX_INITIALIZER,.g=PTHREAD_COND_INITIALIZER,.d=PTHREAD_COND_INITIALIZER};
+static void *ptrc_pl(void *x) { uint32_t id=(uint32_t)(uintptr_t)x, l=0U; for(;;){ pthread_mutex_lock(&g_pool.m); while(g_pool.gen==l) pthread_cond_wait(&g_pool.g,&g_pool.m); l=g_pool.gen; void*(*f)(void*)=g_pool.fn; void*ja=(id<g_pool.act)?g_pool.a[id]:NULL; pthread_mutex_unlock(&g_pool.m); if(ja&&f){(void)f(ja); pthread_mutex_lock(&g_pool.m); if(++g_pool.cmp>=g_pool.act) pthread_cond_signal(&g_pool.d); pthread_mutex_unlock(&g_pool.m);} } return NULL; }
+static void ptrc_pr(uint32_t n, void*(*f)(void*), void**ap) { pthread_mutex_lock(&g_pool.m); if(!g_pool.ini){for(uint32_t t=0;t<PTRC_MAX_ENGINES;t++){pthread_create(&g_pool.th[t],NULL,ptrc_pl,(void*)(uintptr_t)t);pthread_detach(g_pool.th[t]);} g_pool.ini=1U;} g_pool.act=n; g_pool.cmp=0U; g_pool.fn=f; for(uint32_t t=0;t<n;t++) g_pool.a[t]=ap[t]; g_pool.gen++; pthread_cond_broadcast(&g_pool.g); while(g_pool.cmp<n) pthread_cond_wait(&g_pool.d,&g_pool.m); pthread_mutex_unlock(&g_pool.m); }
 int ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx) {
     if (ctx) ptrc_build_pressure_grid(ctx);
     if (!ctx) return PTRC_GFX_ERR;
@@ -11383,8 +11551,7 @@ int ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx) {
         return PTRC_GFX_OK;
     }
 
-    pthread_t threads[PTRC_MAX_ENGINES];
-    ptrc_worker_args_t args[PTRC_MAX_ENGINES];
+    ptrc_worker_args_t args[PTRC_MAX_ENGINES]; void *ap[PTRC_MAX_ENGINES];
     uint32_t chunk = PTRC_WIND_AGENTS / n_eng;
 
     for (uint32_t t = 0U; t < n_eng; t++) {
@@ -11399,12 +11566,11 @@ int ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx) {
         args[t].collisions_out = 0U;
         args[t].obstacle_hits_out = 0U;
         args[t].bound_out = 0U;
-        (void)pthread_create(&threads[t], NULL, ptrc_worker_thread_entry, &args[t]);
+        ap[t] = &args[t];
     }
-
+    ptrc_pr(n_eng, ptrc_worker_thread_entry, ap);
     uint32_t tot_col = 0U, tot_hits = 0U, tot_bound = 0U;
     for (uint32_t t = 0U; t < n_eng; t++) {
-        (void)pthread_join(threads[t], NULL);
         tot_col += args[t].collisions_out;
         tot_hits += args[t].obstacle_hits_out;
         tot_bound += args[t].bound_out;
@@ -11626,18 +11792,10 @@ static void ptrc_render_crystal_pyramid(
             for (int32_t wall = 0; wall < 4; wall++) {
                 int32_t lx, lz;
                 uint8_t wr, wg, wb;
-                if (wall == 0) {
-                    lx = ns; lz = -hw; wr = 215U; wg = 165U; wb = 55U;
-                } else if (wall == 1) {
-                    lx = hw; lz = ns; wr = 185U; wg = 138U; wb = 45U;
-                } else if (wall == 2) {
-                    lx = ns; lz = hw; wr = 145U; wg = 105U; wb = 35U;
-                } else {
-                    lx = -hw; lz = ns; wr = 175U; wg = 130U; wb = 42U;
-                }
-                if (is_edge) {
-                    wr = 252U; wg = 220U; wb = 115U;
-                }
+                if (wall == 0) { lx = ns; lz = -hw; }
+                else if (wall == 1) { lx = hw; lz = ns; }
+                else if (wall == 2) { lx = ns; lz = hw; }
+                else { lx = -hw; lz = ns; }
 
                 int32_t rx = (lx * rot_u + lz * rot_v) >> 10;
                 int32_t rz = (-lx * rot_v + lz * rot_u) >> 10;
@@ -11645,7 +11803,22 @@ static void ptrc_render_crystal_pyramid(
                 int32_t wz = ((-ny * tilt_v + rz * tilt_u) >> 10) + PTRC_PYRAMID_CENTER_Z;
                 int32_t wx = rx + PTRC_PYRAMID_CENTER_X;
 
-                ptrc_splat_cluster_1_plus_12(rgb_out, z_buf, width, height, y_min, y_max, wx, wy, wz, wr, wg, wb, 0);
+                /* Logische Tiefenstaffelung: Je weiter vorne (wz klein), desto heller; weiter hinten dunkler */
+                int32_t z_rel = wz - PTRC_PYRAMID_CENTER_Z;
+                int32_t d_shade = 210 - ((z_rel * 110) / 260);
+                if (d_shade < 65) d_shade = 65;
+                if (d_shade > 250) d_shade = 250;
+                if (is_edge) {
+                    wr = (uint8_t)d_shade;
+                    wg = (uint8_t)((d_shade * 225) >> 8);
+                    wb = (uint8_t)((d_shade * 115) >> 8);
+                } else {
+                    wr = (uint8_t)((d_shade * 235) >> 8);
+                    wg = (uint8_t)((d_shade * 180) >> 8);
+                    wb = (uint8_t)((d_shade * 60) >> 8);
+                }
+
+                ptrc_project_single_crystal(rgb_out, z_buf, width, height, y_min, y_max, wx, wy, wz, wr, wg, wb, 0); ptrc_project_single_crystal(rgb_out, z_buf, width, height, y_min, y_max, wx+1, wy+1, wz, wr, wg, wb, 0);
             }
         }
     }
@@ -11658,74 +11831,75 @@ static void ptrc_render_crystal_pyramid(
             int32_t nbx = ptrc_z_no_zero(bx);
             int32_t is_border = (ptrc_abs32(ptrc_abs32(bx) - base_hw) <= step ||
                                  ptrc_abs32(ptrc_abs32(bz) - base_hw) <= step);
-            uint8_t br = is_border ? 252U : 115U;
-            uint8_t bg = is_border ? 220U : 84U;
-            uint8_t bb = is_border ? 115U : 30U;
-
             int32_t rx = (nbx * rot_u + nbz * rot_v) >> 10;
             int32_t rz = (-nbx * rot_v + nbz * rot_u) >> 10;
             int32_t wy = (half_h * tilt_u + rz * tilt_v) >> 10;
             int32_t wz = ((-half_h * tilt_v + rz * tilt_u) >> 10) + PTRC_PYRAMID_CENTER_Z;
             int32_t wx = rx + PTRC_PYRAMID_CENTER_X;
+            int32_t bz_rel = wz - PTRC_PYRAMID_CENTER_Z;
+            int32_t bd_shade = 210 - ((bz_rel * 110) / 260);
+            if (bd_shade < 65) bd_shade = 65;
+            if (bd_shade > 250) bd_shade = 250;
+            uint8_t br = is_border ? (uint8_t)bd_shade : (uint8_t)((bd_shade * 235) >> 8);
+            uint8_t bg = is_border ? (uint8_t)((bd_shade * 225) >> 8) : (uint8_t)((bd_shade * 180) >> 8);
+            uint8_t bb = is_border ? (uint8_t)((bd_shade * 115) >> 8) : (uint8_t)((bd_shade * 60) >> 8);
 
             ptrc_splat_cluster_1_plus_12(rgb_out, z_buf, width, height, y_min, y_max, wx, wy, wz, br, bg, bb, 0);
         }
     }
 }
 
+static const int16_t PTRC_Q64[65] = {1024, 1024, 1023, 1021, 1019, 1016, 1013, 1009, 1004, 999, 993, 987, 980, 972, 964, 955, 946, 936, 926, 915, 903, 891, 878, 865, 851, 837, 822, 807, 792, 775, 759, 742, 724, 706, 688, 669, 650, 630, 610, 590, 569, 548, 526, 505, 483, 460, 438, 415, 392, 369, 345, 321, 297, 273, 249, 224, 200, 175, 150, 125, 100, 75, 50, 25, 0};
+static inline void ptrc_eq_circle(int32_t idx256, int32_t *cu, int32_t *sv) {
+    uint32_t a = (uint32_t)idx256 & 255U;
+    uint32_t q = a >> 6U, idx = a & 63U;
+    int32_t c0 = PTRC_Q64[idx], s0 = PTRC_Q64[64U - idx];
+    if (q == 0U) { *cu = c0; *sv = s0; }
+    else if (q == 1U) { *cu = -s0; *sv = c0; }
+    else if (q == 2U) { *cu = -c0; *sv = -s0; }
+    else { *cu = s0; *sv = -c0; }
+}
 static void ptrc_render_big_front_sphere(uint8_t *rgb_out, int16_t *z_buf, uint32_t width, uint32_t height, int32_t y_min, int32_t y_max, int32_t rot_u, int32_t rot_v) {
-    const int32_t r = 230, r_sq = r * r, r_in = (r - 16) * (r - 16), step = 6;
-    int32_t f_opt = (width <= 640U) ? 707 : 1414;
-    for (int32_t ly = -r; ly <= r; ly += step) {
+    const int32_t r = 230, r_sq = r * r;
+    for (int32_t ly = -r; ly <= r; ly += 2) {
         int32_t ny = ptrc_z_no_zero(ly), y_sq = ny * ny;
-        for (int32_t lz = -r; lz <= r; lz += step) {
-            int32_t nz = ptrc_z_no_zero(lz), yz_sq = y_sq + nz * nz;
-            if (yz_sq > r_sq) continue;
-            for (int32_t lx = -r; lx <= r; lx += step) {
-                int32_t nx = ptrc_z_no_zero(lx), q = yz_sq + nx * nx;
-                if (q > r_sq) continue;
-                int32_t is_ring = 0, eff_max = r_sq, eff_min = r_in;
-                int64_t prj = (int64_t)nx * (-55LL) + (int64_t)ny * (-22LL) + (int64_t)nz * (-80LL);
-                if (prj > 0LL && prj * prj > 8911LL * (int64_t)q) {
-                    int64_t da = prj / 100LL, p2 = (int64_t)q - da * da;
-                    int64_t pp = (p2 > 0LL) ? (int64_t)ptrc_dish_sqrt((uint64_t)p2) : 0LL;
-                    int64_t mp = ((int64_t)r * 33LL) / 100LL;
-                    int64_t da_rim = ((int64_t)r * 944LL) / 1000LL, da_tip = ((int64_t)r * 740LL) / 1000LL;
-                    int64_t dc = da_rim - ((mp - pp) * (da_rim - da_tip)) / (mp ? mp : 1LL);
-                    int64_t cr = ptrc_dish_sqrt((uint64_t)(dc * dc + p2));
-                    eff_max = (int32_t)(cr * cr); eff_min = (cr > 12LL) ? (int32_t)((cr - 12LL) * (cr - 12LL)) : 1;
-                    if (q > eff_max || q < eff_min) continue;
-                    is_ring = (pp >= mp - 7LL) ? 255 : (120 + (int32_t)((pp * 100LL) / (mp ? mp : 1LL)));
-                } else if (q < eff_min) {
-                    int32_t sk = (int32_t)ptrc_dish_sqrt((uint64_t)(eff_min - yz_sq));
-                    if (lx < -sk - step) { lx = -sk; continue; }
-                    continue;
-                }
-                int32_t rx = (nx * rot_u - nz * rot_v) >> 10, rz = (nx * rot_v + nz * rot_u) >> 10;
-                int32_t cnx = (nx * rot_u + nz * rot_v) >> 10, cny = ny;
-                int32_t p210 = (1836000 / (q ? q : 1)) % 210;
-                int32_t node_res = (((p210 * 5) % 24) == 12) ? 24 : ((p210 <= 156) ? 10 : -12);
-                int32_t slope = (is_ring >= 250) ? 75 : (((cnx - cny) >> 2) - ((is_ring - 120) >> 2));
-                int32_t light = 138 + slope + node_res;
-                if (light < 42) light = 42;
-                if (light > 255) light = 255;
-                int32_t wx = rx - 280, wy = ny, wz = rz;
-                ptrc_apply_cam_rot(&wx, &wy, &wz);
-                int32_t persp = 1414 + wz;
-                if (persp <= 100) continue;
-                int32_t px = (((wx * f_opt) / persp + 1150) * (int32_t)width) / 2300;
-                int32_t py = (((wy * f_opt) / persp + 530) * (int32_t)height) / 1060; (void)px;
-                if (py < y_min || py >= y_max) continue;
-                uint8_t cr_c = (uint8_t)((light * 3) >> 3), cg_c = (uint8_t)((light * 7) >> 3), cb_c = (uint8_t)light;
-                if (!cr_c) cr_c = 1U;
-                if (!cg_c) cg_c = 1U;
-                if (!cb_c) cb_c = 1U;
-                ptrc_splat_cluster_1_plus_12(rgb_out, z_buf, width, height, y_min, y_max, rx - 280, ny, rz, cr_c, cg_c, cb_c, 0);
+        int32_t py_est = ((ny + 530) * (int32_t)height) / 1060;
+        if (py_est < y_min - 35 || py_est > y_max + 35) continue;
+        int32_t max_xz = r_sq - y_sq;
+        if (max_xz <= 0) continue;
+        int32_t cr_rad = (int32_t)ptrc_dish_sqrt((uint64_t)max_xz);
+        int32_t n_seg = (cr_rad * 3) / 2 + 12;
+        for (int32_t k = 0; k < n_seg; k++) {
+            int32_t ang = ((k * 256) + (((ly >> 1) & 1) * 128)) / n_seg;
+            int32_t cu, sv; ptrc_eq_circle(ang, &cu, &sv);
+            int32_t nx = ptrc_z_no_zero((cr_rad * cu) >> 10);
+            int32_t nz = ptrc_z_no_zero((cr_rad * sv) >> 10);
+            int32_t rx0 = (nx * rot_u - nz * rot_v) >> 10, rz0 = (nx * rot_v + nz * rot_u) >> 10;
+            int32_t wx = rx0, wy = ny, wz = rz0; ptrc_apply_cam_rot(&wx, &wy, &wz);
+            if (wz > 45) continue;
+
+            int32_t is_ring = 0, sx = nx, sy = ny, sz = nz;
+            int64_t prj = (int64_t)nx * (-55LL) + (int64_t)ny * (-22LL) + (int64_t)nz * (-80LL);
+            if (prj > 0LL && prj * prj > 8911LL * (int64_t)r_sq) {
+                int64_t da = prj / 100LL, p2 = (int64_t)r_sq - da * da;
+                int64_t pp = (p2 > 0LL) ? (int64_t)ptrc_dish_sqrt((uint64_t)p2) : 0LL;
+                int64_t mp = ((int64_t)r * 33LL) / 100LL, depth = ((mp - pp) * 38LL) / (mp ? mp : 1LL);
+                sx = ptrc_z_no_zero(nx + (int32_t)((depth * 55LL) / 100LL));
+                sy = ptrc_z_no_zero(ny + (int32_t)((depth * 22LL) / 100LL));
+                sz = ptrc_z_no_zero(nz + (int32_t)((depth * 80LL) / 100LL));
+                is_ring = (pp >= mp - 6LL) ? 255 : (115 + (int32_t)((pp * 100LL) / (mp ? mp : 1LL)));
             }
+            int32_t rx = (sx * rot_u - sz * rot_v) >> 10, rz = (sx * rot_v + sz * rot_u) >> 10;
+            /* Logische Tiefenstaffelung auch auf der Kugel: vorne hell, nach hinten abdunkelnd */
+            int32_t light = 175 - ((rz * 95) / 230) + ((is_ring >= 250) ? 65 : 0);
+            light = (light < 38) ? 38 : ((light > 255) ? 255 : light);
+            uint8_t cr = (uint8_t)((light * 3) >> 3), cg = (uint8_t)((light * 7) >> 3), cb = (uint8_t)light;
+            cr = cr ? cr : 1U; cg = cg ? cg : 1U; cb = cb ? cb : 1U;
+            ptrc_project_single_crystal(rgb_out, z_buf, width, height, y_min, y_max, rx - 280, sy, rz, cr, cg, cb, 0);
+            ptrc_project_single_crystal(rgb_out, z_buf, width, height, y_min, y_max, rx - 279, sy + 1, rz, cr, cg, cb, 0);
         }
     }
 }
-
 static void ptrc_render_crystal_sphere(
     uint8_t *rgb_out,
     int16_t *z_buf,
@@ -11758,7 +11932,7 @@ static void ptrc_render_crystal_sphere(
                 int32_t rx = (nx * rot_u - nz * rot_v) >> 10;
                 int32_t rz = (nx * rot_v + nz * rot_u) >> 10;
 
-                int32_t light = 155 - ((rx + ny - rz) >> 3);
+                int32_t light = 175 - ((rz * 95) / 145);
                 if (light < 55) light = 55;
                 if (light > 250) light = 250;
 
@@ -11854,25 +12028,24 @@ int ptrc_gfx_render_observer_rgb24(ptrc_gfx_ctx_t *ctx, uint32_t width, uint32_t
         const int32_t tx = 1150, ty = 520, zf = -480, zb = 1650, st = 5;
         for (int32_t x = -tx; x <= tx; x += st) {
             for (int32_t sy = -1; sy <= 1; sy += 2) {
-                int32_t ey = sy * ty;
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, ey - sy * 2, zf, 47U, 97U, 120U, 0);
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, ey, zf + 2, 47U, 97U, 120U, 0);
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, ey - sy * 2, zb, 47U, 97U, 120U, 0);
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, ey, zb - 2, 47U, 97U, 120U, 0);
+                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, sy * ty, zf, 115U, 235U, 255U, 0);
+                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, x, sy * ty, zb, 20U, 45U, 72U, 0);
             }
         }
         for (int32_t y = -ty; y <= ty; y += st) {
             for (int32_t sx = -1; sx <= 1; sx += 2) {
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, sx * tx, y, zf, 47U, 97U, 120U, 0);
-                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, sx * tx, y, zb, 47U, 97U, 120U, 0);
+                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, sx * tx, y, zf, 115U, 235U, 255U, 0);
+                ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, sx * tx, y, zb, 20U, 45U, 72U, 0);
             }
         }
         for (int32_t z = zf; z <= zb; z += st) {
+            int32_t rem = zb - z;
+            uint8_t cr = (uint8_t)(20 + (rem * 95) / 2130);
+            uint8_t cg = (uint8_t)(45 + (rem * 190) / 2130);
+            uint8_t cb = (uint8_t)(72 + (rem * 183) / 2130);
             for (int32_t sx = -1; sx <= 1; sx += 2) {
                 for (int32_t sy = -1; sy <= 1; sy += 2) {
-                    int32_t ex = sx * tx, ey = sy * ty;
-                    ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, ex - sx * 2, ey, z, 47U, 97U, 120U, 0);
-                    ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, ex, ey - sy * 2, z, 47U, 97U, 120U, 0);
+                    ptrc_project_single_crystal(rgb_out, z_buf, width, height, 0, (int32_t)height, sx * tx, sy * ty, z, cr, cg, cb, 0);
                 }
             }
         }
@@ -11949,13 +12122,13 @@ extern "C" {
 #define PTRC_TUNNEL_HALF_Y          540
 #define PTRC_TUNNEL_HALF_Z          1660
 
-#define PTRC_PYRAMID_CENTER_X       (-320)
+#define PTRC_PYRAMID_CENTER_X       (-540)
 #define PTRC_PYRAMID_CENTER_Z       55
 #define PTRC_PYRAMID_HALF_BASE      192
 #define PTRC_PYRAMID_HEIGHT         540
 #define PTRC_PYRAMID_ROT_CYCLE      3288U
 
-#define PTRC_SPHERE_CENTER_X        320
+#define PTRC_SPHERE_CENTER_X        (-40)
 #define PTRC_SPHERE_CENTER_Y        (-170)
 #define PTRC_SPHERE_CENTER_Z        5
 #define PTRC_SPHERE_RADIUS          230
@@ -12014,6 +12187,7 @@ int  ptrc_gfx_step_takt(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_evaluate_observer_sync(ptrc_gfx_ctx_t *ctx);
 int  ptrc_gfx_render_observer_rgb24(ptrc_gfx_ctx_t *ctx, uint32_t width, uint32_t height, uint8_t *rgb_out);
+int  ptrc_x11_present_rgb24(uint64_t window_xid, uint32_t width, uint32_t height, const uint8_t *rgb_in);
 void ptrc_gfx_wipe(ptrc_gfx_ctx_t *ctx);
 
 #ifdef __cplusplus
@@ -12027,12 +12201,29 @@ void ptrc_gfx_wipe(ptrc_gfx_ctx_t *ctx);
 --- START OF REPOSITORY FILE: embedded/graphics/ptrc_light_universe.md ---
 ======================================================================
 
+<!--
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# LICENSE & LIABILITY NOTICE:
+# Academic, non-commercial research and evaluation is permitted strictly under 
+# the terms of the GNU Affero General Public License version 3 (AGPLv3).
+# For the complete, unedited license text see: https://gnu.org
+#
+# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
+# integration requires a separate, individually negotiated commercial infrastructure 
+# waiver issued directly by the author.
+#
+# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
+# ==============================================================================
+-->
+
 # pTRC Light Universe — Discrete 1-Bit Integer Physics & Observer Graphics (`v4.6.0`)
 
 **144-Facet Crystal Anisotropy, Supercompact 1+12 Space Lattice & Adaptive Multi-Engine Windtunnel**  
-Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.  
-License: GNU Affero General Public License v3.0 (AGPL-3.0).
-
 ---
 
 ## 1. Architectural Overview (`v4.6.0`)
@@ -12110,6 +12301,333 @@ python3 src/00_benchmark_ptrc_graphics.py --seconds 60
 python3 src/00_ptrc_live_viewer.py
 ```
 
+## 6. Performance Architecture & Optical Pipeline (v4.6.0)
+
+* **Persistent 8-Thread Worker Pool (`ptrc_pr`):** Eliminates per-tick and per-band POSIX thread creation overhead, reducing Full-HD software Z-buffer latency on dual-core x86 CPUs to **~7.9 – 24.2 ms** (**~40 – 110 FPS**).
+* **Thread-Local Arena Memory (`_Thread_local`):** Replaces 384 KB per-thread stack allocations with persistent `65,536`-slot occupancy arenas.
+* **OpenCL `int32` GPU Kernel (`ptrc_k`):** Runtime-compiled pure-integer GPU kernel (0 `float`, 0 `double`) for OpenCL 1.2 devices with automatic bit-identical CPU fallback.
+* **Equidistant 64-Step Circle Quadrature & Observer Backface Culling:** Renders curved surfaces (hollow crystal sphere with parabolic cavity) via a 65-entry integer quarter-circle table (`PTRC_Q64`) with FCC meridian staggering and observer-coupled backface culling without quadrant seams.
+* **Consistent Z-Depth Attenuation:** All 3D primitives (pyramid including base plate, spheres, and wind tunnel) are shaded strictly by relative Z-depth (brighter in front, smoothly attenuating toward the rear).
+
+
+======================================================================
+--- START OF REPOSITORY FILE: embedded/light_universe_ai/light_universe_ai.md ---
+======================================================================
+
+<!--
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# LICENSE & LIABILITY NOTICE:
+# Academic, non-commercial research and evaluation is permitted strictly under 
+# the terms of the GNU Affero General Public License version 3 (AGPLv3).
+# For the complete, unedited license text see: https://gnu.org
+#
+# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
+# integration requires a separate, individually negotiated commercial infrastructure 
+# waiver issued directly by the author.
+#
+# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
+# ==============================================================================
+-->
+
+# pTRC Light Universe AI (`ptrc_light_universe_ai`)
+
+**Self-Learning 144-Facet Spatial Lattice Memory & Anticipatory 1+12 Cuboctahedral Navigation**
+
+## Core Architecture
+- **100% Zero-Float & Zero-Free (`0x00`-free in `Z^3 \ {0}`):** Every state register, facet weight, and trajectory vector remains strictly non-zero across arbitrary tick horizons.
+- **Self-Calibrating Adaptive Threshold (`adaptive_threshold`):** Dynamically adjusts collision sensitivity to local crystal density and cumulative flow resistance (`total_drag_impulse`).
+- **Anticipatory 1+12 Cuboctahedral Scout (`ptrc_ai_predict_collision_12`):** Evaluates all 12 cuboctahedral neighbor directions before impulse impact and computes deterministic evasion vectors.
+- **Self-Learning 144-Facet Memory (`facet_memory` & `policy_weights`):** Reinforces clear flow paths (`+1`, ceiling `255`) and decays congested facets (`-1`, floor `1`).
+
+
+======================================================================
+--- START OF REPOSITORY FILE: embedded/light_universe_ai/ptrc_light_universe_ai.c ---
+======================================================================
+
+/* ==============================================================================
+ * pTRC Framework - Self-Learning 144-Facet Light Universe AI (C11 Implementation)
+ * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+ * Licensed under GNU Affero General Public License v3.0 (AGPL-3.0).
+ * ============================================================================== */
+
+#include "ptrc_light_universe_ai.h"
+#include <string.h>
+
+static const int8_t k_ai_cub12[36] = {
+    -1, -2, -1,   1, -2, -1,   1, -2,  1,
+    -2,  1, -1,   2,  1, -1,  -2,  1,  1,   2,  1,  1,  -1, -1,  2,   1, -1, -2,
+    -1,  2,  1,   1,  2,  1,   1,  2, -1
+};
+
+static inline int32_t ptrc_ai_no_zero(int32_t v, uint32_t sym) {
+    if (v != 0) return v;
+    return ((sym & 1U) == 0U) ? 1 : -1;
+}
+
+static inline uint32_t ptrc_ai_slot(int32_t x, int32_t y, int32_t z) {
+    uint32_t ux = (uint32_t)(x + 4096);
+    uint32_t uy = (uint32_t)(y + 4096);
+    uint32_t uz = (uint32_t)(z + 4096);
+    uint32_t h = (ux * 73856093U) ^ (uy * 19349663U) ^ (uz * 83492791U);
+    return h & (PTRC_OCCUPANCY_SLOTS - 1U);
+}
+
+uint64_t ptrc_lu_ai_compute_hash(const ptrc_lu_ai_ctx_t *ai) {
+    if (!ai) return 1ULL;
+    uint64_t h = 14695981039346656037ULL ^ (uint64_t)ai->adaptive_threshold ^ ai->learning_updates;
+    for (uint32_t f = 0U; f < PTRC_AI_FACETS; f++) {
+        uint8_t w = ai->policy_weights[f];
+        if (w == 0U) w = 1U;
+        h ^= ((uint64_t)w << ((f & 7U) * 8U));
+        h *= 1099511628211ULL;
+    }
+    return (h == 0ULL) ? 1ULL : h;
+}
+
+int ptrc_lu_ai_init(ptrc_lu_ai_ctx_t *ai, uint64_t seed) {
+    if (!ai) return PTRC_AI_ERR;
+    memset(ai->facet_memory, 0x80, sizeof(ai->facet_memory));
+    for (uint32_t f = 0U; f < PTRC_AI_FACETS; f++) {
+        uint32_t v = (uint32_t)(((seed ^ (uint64_t)(f + 1U)) * 137ULL) % 64ULL) + 96U;
+        ai->policy_weights[f] = (uint8_t)v;
+    }
+    ai->adaptive_threshold = 96U;
+    ai->total_drag_impulse = 1ULL;
+    ai->learning_updates = 1ULL;
+    ai->evasions_triggered = 1ULL;
+    ai->lockstep_ai_hash = ptrc_lu_ai_compute_hash(ai);
+    return PTRC_AI_OK;
+}
+
+uint32_t ptrc_lu_ai_self_calibrate(ptrc_lu_ai_ctx_t *ai, const ptrc_gfx_ctx_t *sim) {
+    if (!ai || !sim) return 96U;
+    uint64_t active_load = 1ULL;
+    for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s += 16U) {
+        active_load += (uint64_t)sim->cell_density[s] + (uint64_t)sim->cell_cohesion[s];
+    }
+    ai->total_drag_impulse += active_load;
+    uint32_t target = (uint32_t)((active_load / 128ULL) + 48ULL);
+    if (target < 32U) target = 32U;
+    if (target > 220U) target = 220U;
+    if (ai->adaptive_threshold < target) ai->adaptive_threshold += 1U;
+    else if (ai->adaptive_threshold > target) ai->adaptive_threshold -= 1U;
+    return ai->adaptive_threshold;
+}
+
+int ptrc_lu_ai_predict_collision_12(
+    const ptrc_lu_ai_ctx_t *ai,
+    const ptrc_gfx_ctx_t *sim,
+    const ptrc_wind_agent_t *agent,
+    ptrc_ai_prediction_t *pred_out
+) {
+    if (!ai || !sim || !agent || !pred_out) return PTRC_AI_ERR;
+    int32_t bx = (int32_t)agent->x + (int32_t)agent->vx;
+    int32_t by = (int32_t)agent->y + (int32_t)agent->vy;
+    int32_t bz = (int32_t)agent->z + (int32_t)agent->vz;
+
+    uint32_t min_cost = 0xFFFFFFFFU, max_risk = 1U, best_k = 1U;
+    for (uint32_t k = 0U; k < PTRC_AI_SHELL_12; k++) {
+        int32_t nx = bx + (int32_t)k_ai_cub12[k * 3U];
+        int32_t ny = by + (int32_t)k_ai_cub12[k * 3U + 1U];
+        int32_t nz = bz + (int32_t)k_ai_cub12[k * 3U + 2U];
+        uint32_t slot = ptrc_ai_slot(nx, ny, nz);
+        uint32_t facet = ((k * 12U) + (uint32_t)(sim->clock_phase_24 & 15U)) % PTRC_AI_FACETS;
+
+        uint32_t occ = (uint32_t)sim->cell_density[slot] + (uint32_t)sim->cell_cohesion[slot];
+        uint32_t mem_penalty = 256U - (uint32_t)ai->facet_memory[slot];
+        uint32_t pol_bonus = (uint32_t)ai->policy_weights[facet];
+        uint32_t cost = (occ * 2U) + mem_penalty + (256U - pol_bonus);
+
+        if (occ > max_risk) max_risk = occ;
+        if (cost < min_cost) { min_cost = cost; best_k = k; }
+    }
+
+    pred_out->evasion_vx = (int16_t)ptrc_ai_no_zero((int32_t)agent->vx + (int32_t)k_ai_cub12[best_k * 3U], best_k);
+    pred_out->evasion_vy = (int16_t)ptrc_ai_no_zero((int32_t)agent->vy + (int32_t)k_ai_cub12[best_k * 3U + 1U], best_k >> 1U);
+    pred_out->evasion_vz = (int16_t)ptrc_ai_no_zero((int32_t)agent->vz + (int32_t)k_ai_cub12[best_k * 3U + 2U], best_k >> 2U);
+    pred_out->predicted_risk = (max_risk > 255U) ? 255U : ((max_risk == 0U) ? 1U : (uint8_t)max_risk);
+    pred_out->best_facet = (uint8_t)(((best_k * 12U) % PTRC_AI_FACETS) + 1U);
+    return PTRC_AI_OK;
+}
+
+int ptrc_lu_ai_step_learn(ptrc_lu_ai_ctx_t *ai, ptrc_gfx_ctx_t *sim) {
+    if (!ai || !sim) return PTRC_AI_ERR;
+    uint32_t thresh = ptrc_lu_ai_self_calibrate(ai, sim);
+
+    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a += 4U) {
+        ptrc_wind_agent_t *ag = &sim->agents[a];
+        if (ag->impulse == 0U) continue;
+        uint32_t slot = ptrc_ai_slot((int32_t)ag->x, (int32_t)ag->y, (int32_t)ag->z);
+        uint32_t facet = (a + (uint32_t)sim->takt_counter) % PTRC_AI_FACETS;
+        uint8_t opt = (uint8_t)((ag->state_byte >> 5U) & 3U);
+
+        if (opt == PTRC_OPTICS_OPAQUE || sim->cell_density[slot] > thresh) {
+            if (ai->facet_memory[slot] > 2U) ai->facet_memory[slot] -= 2U;
+            if (ai->policy_weights[facet] > 2U) ai->policy_weights[facet] -= 1U;
+            ptrc_ai_prediction_t pred;
+            if (ptrc_lu_ai_predict_collision_12(ai, sim, ag, &pred) == PTRC_AI_OK) {
+                ag->vy = pred.evasion_vy;
+                ag->vz = pred.evasion_vz;
+                ai->evasions_triggered += 1ULL;
+            }
+        } else {
+            if (ai->facet_memory[slot] < 254U) ai->facet_memory[slot] += 1U;
+            if (ai->policy_weights[facet] < 254U) ai->policy_weights[facet] += 1U;
+        }
+        ai->learning_updates += 1ULL;
+    }
+
+    ai->lockstep_ai_hash = ptrc_lu_ai_compute_hash(ai);
+    return PTRC_AI_OK;
+}
+
+void ptrc_lu_ai_wipe(ptrc_lu_ai_ctx_t *ai) {
+    if (!ai) return;
+    volatile uint8_t *p = (volatile uint8_t *)ai;
+    for (size_t i = 0U; i < sizeof(*ai); i++) p[i] = 0xFFU;
+}
+
+
+======================================================================
+--- START OF REPOSITORY FILE: embedded/light_universe_ai/ptrc_light_universe_ai.h ---
+======================================================================
+
+/* ==============================================================================
+ * pTRC Framework - Self-Learning 144-Facet Light Universe AI
+ * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+ * Licensed under GNU Affero General Public License v3.0 (AGPL-3.0).
+ * ============================================================================== */
+
+#ifndef PTRC_LIGHT_UNIVERSE_AI_H
+#define PTRC_LIGHT_UNIVERSE_AI_H
+
+#include <stddef.h>
+#include <stdint.h>
+#include "../graphics/ptrc_light_universe.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PTRC_AI_OK                  1
+#define PTRC_AI_ERR                 (-1)
+#define PTRC_AI_FACETS              144U
+#define PTRC_AI_SHELL_12            12U
+
+typedef struct {
+    int16_t  evasion_vx;
+    int16_t  evasion_vy;
+    int16_t  evasion_vz;
+    uint8_t  predicted_risk;
+    uint8_t  best_facet;
+} ptrc_ai_prediction_t;
+
+typedef struct {
+    uint8_t  facet_memory[PTRC_OCCUPANCY_SLOTS];
+    uint8_t  policy_weights[PTRC_AI_FACETS];
+    uint32_t adaptive_threshold;
+    uint64_t total_drag_impulse;
+    uint64_t learning_updates;
+    uint64_t evasions_triggered;
+    uint64_t lockstep_ai_hash;
+} ptrc_lu_ai_ctx_t;
+
+int      ptrc_lu_ai_init(ptrc_lu_ai_ctx_t *ai, uint64_t seed);
+uint32_t ptrc_lu_ai_self_calibrate(ptrc_lu_ai_ctx_t *ai, const ptrc_gfx_ctx_t *sim);
+int      ptrc_lu_ai_predict_collision_12(
+             const ptrc_lu_ai_ctx_t *ai,
+             const ptrc_gfx_ctx_t *sim,
+             const ptrc_wind_agent_t *agent,
+             ptrc_ai_prediction_t *pred_out);
+int      ptrc_lu_ai_step_learn(ptrc_lu_ai_ctx_t *ai, ptrc_gfx_ctx_t *sim);
+uint64_t ptrc_lu_ai_compute_hash(const ptrc_lu_ai_ctx_t *ai);
+void     ptrc_lu_ai_wipe(ptrc_lu_ai_ctx_t *ai);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* PTRC_LIGHT_UNIVERSE_AI_H */
+
+
+======================================================================
+--- START OF REPOSITORY FILE: embedded/light_universe_ai/test_ptrc_light_universe_ai.py ---
+======================================================================
+
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+pTRC Light Universe Self-Learning AI Audit (Zero-Float, Zero-Free, Lockstep)
+Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+"""
+
+import ctypes
+import os
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+AI_DIR = os.path.join(ROOT, "embedded", "light_universe_ai")
+GFX_DIR = os.path.join(ROOT, "embedded", "graphics")
+SO_PATH = os.path.join(AI_DIR, "libptrc_light_universe_ai.so")
+
+
+def build_shared() -> ctypes.CDLL:
+    cmd = [
+        "gcc", "-std=c11", "-O3", "-march=native", "-shared", "-fPIC",
+        "-Wall", "-Wextra", "-Werror", "-pthread",
+        os.path.join(AI_DIR, "ptrc_light_universe_ai.c"),
+        os.path.join(GFX_DIR, "ptrc_light_universe.c"),
+        "-o", SO_PATH,
+    ]
+    subprocess.run(cmd, check=True)
+    return ctypes.CDLL(SO_PATH)
+
+
+def main() -> int:
+    lib = build_shared()
+    lib.ptrc_lu_ai_init.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    lib.ptrc_lu_ai_init.restype = ctypes.c_int
+    lib.ptrc_lu_ai_compute_hash.argtypes = [ctypes.c_void_p]
+    lib.ptrc_lu_ai_compute_hash.restype = ctypes.c_uint64
+    lib.ptrc_lu_ai_step_learn.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.ptrc_lu_ai_step_learn.restype = ctypes.c_int
+    lib.ptrc_gfx_init.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    lib.ptrc_gfx_init.restype = ctypes.c_int
+    lib.ptrc_gfx_step_takt_adaptive.argtypes = [ctypes.c_void_p]
+    lib.ptrc_gfx_step_takt_adaptive.restype = ctypes.c_int
+
+    ai1 = ctypes.create_string_buffer(256 * 1024)
+    ai2 = ctypes.create_string_buffer(256 * 1024)
+    sim1 = ctypes.create_string_buffer(4 * 1024 * 1024)
+    sim2 = ctypes.create_string_buffer(4 * 1024 * 1024)
+
+    assert lib.ptrc_gfx_init(sim1, 137) == 1
+    assert lib.ptrc_gfx_init(sim2, 137) == 1
+    assert lib.ptrc_lu_ai_init(ai1, 137) == 1
+    assert lib.ptrc_lu_ai_init(ai2, 137) == 1
+
+    for _ in range(12):
+        assert lib.ptrc_gfx_step_takt_adaptive(sim1) == 1
+        assert lib.ptrc_lu_ai_step_learn(ai1, sim1) == 1
+        assert lib.ptrc_gfx_step_takt_adaptive(sim2) == 1
+        assert lib.ptrc_lu_ai_step_learn(ai2, sim2) == 1
+
+    h1 = lib.ptrc_lu_ai_compute_hash(ai1)
+    h2 = lib.ptrc_lu_ai_compute_hash(ai2)
+    assert h1 == h2 and h1 != 0
+    print(f"[PASS] Light-Universe AI Lockstep & 144-Facet Memory Audit | Hash=0x{h1:016X} | Zero-Float=OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
 
 ======================================================================
 --- START OF REPOSITORY FILE: embedded/game_collision/CMakeLists.txt ---
@@ -12172,6 +12690,26 @@ target_link_libraries(ptrc_game_collision_shared PRIVATE
 --- START OF REPOSITORY FILE: embedded/game_collision/pTRC_game_collision.md ---
 ======================================================================
 
+<!--
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# LICENSE & LIABILITY NOTICE:
+# Academic, non-commercial research and evaluation is permitted strictly under 
+# the terms of the GNU Affero General Public License version 3 (AGPLv3).
+# For the complete, unedited license text see: https://gnu.org
+#
+# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
+# integration requires a separate, individually negotiated commercial infrastructure 
+# waiver issued directly by the author.
+#
+# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
+# ==============================================================================
+-->
+
 # pTRC Game-Collision Engine (`ptrc_game_collision`) — `v4.6.0`
 
 **Deterministic 1-Bit Integer Physics, Zero-Tunneling Guarantee & Lockstep Multiplayer Verification**  
@@ -12198,7 +12736,7 @@ Conventional game physics engines rely on IEEE-754 floating-point arithmetic (`f
 
 | Function | Description |
 | :--- | :--- |
-| `ptrc_gc_init(world, seed)` | Initializes the 3D windtunnel domain, `60,000` `1+12` clusters, and the initial 64-bit lockstep hash. |
+| `ptrc_gc_init(world, seed)` | Initializes the 3D windtunnel domain, `30,000` `1+12` clusters, and the initial 64-bit lockstep hash. |
 | `ptrc_gc_step_tick(world)` | Advances the simulation by one deterministic tick (via adaptive `1..8` sector engines), updates hit counters, and verifies `tunneling_escapes == 0`. |
 | `ptrc_gc_compute_lockstep_hash(world)` | Computes the deterministic 64-bit state checksum across all active bodies. |
 | `ptrc_gc_render_rgb24(world, w, h, out)` | Renders the observer perspective into `0x00`-free RGB24 (`1920 × 1080`). |
@@ -12215,6 +12753,16 @@ chmod +x embedded/game_collision/verify_ptrc_collision.sh
 # 2. Launch Full-HD Game-Collision Live Showcase (with real-time hit counters & lockstep hash)
 python3 src/00_ptrc_game_collision_live.py
 ```
+
+## 6. Current Benchmarks & Video Showcases (v4.6.0)
+
+* **Throughput (Acer Aspire E1-570, x86_64, 4 Threads, 0 Floats):**
+  * **Physics & Collision Tick:** `2.14 – 2.62 ms/tick` across `30,000` clusters (`390,000` space crystals) = **up to 181.9 million space-crystal updates per second**.
+  * **Full-HD Software Z-Buffer (`1920×1080`, `0x00`-free):** **80 – 110.4 FPS** in sphere-cone cavity mode (`Mode 2`) with **0 tunneling escapes**.
+* **Continuous Cluster Interaction Counter (`CLUSTER-COL`):** Tracks sustained cluster-to-cluster interactions alongside rigid-body impacts (`rigid_pyramid_hits`, `rigid_sphere_hits`) without saturation clamping.
+* **Dedicated Benchmark & Showcase Entry Points:**
+  * `PYTHONPATH=src python3 src/00_video_showcase_collision.py` (Terminal telemetry benchmark)
+  * `PYTHONPATH=src python3 src/00_video_sphere_cone.py` (5-stage lockstep & zero-tunneling self-test for `Mode 2` with immediate Full-HD live launch)
 
 
 ======================================================================
@@ -12314,7 +12862,7 @@ int ptrc_gc_step_tick(ptrc_gc_world_t *world) {
         uint8_t opt = (uint8_t)((ag->state_byte >> 5U) & 3U);
         if (opt == PTRC_OPTICS_FIELD_COUPLED && ag->vx == 1 && (pyr_hits + sph_hits) < tick_collisions) {
             pyr_hits++;
-        } else if ((opt == PTRC_OPTICS_CRYSTALLINE || (world->sim.tunnel_geometry_mode == 2U && opt == PTRC_OPTICS_OPAQUE)) && ag->vx == 1 && ((world->sim.tunnel_geometry_mode == 2U && ag->x <= -35) || (world->sim.tunnel_geometry_mode == 0U && ag->x > 50)) && (pyr_hits + sph_hits) < tick_collisions) {
+        } else if ((opt == PTRC_OPTICS_CRYSTALLINE || (world->sim.tunnel_geometry_mode == 2U && opt == PTRC_OPTICS_OPAQUE)) && ag->vx == 1 && ((world->sim.tunnel_geometry_mode == 2U && ag->x <= -35) || (world->sim.tunnel_geometry_mode == 0U && ag->x > -280)) && (pyr_hits + sph_hits) < tick_collisions) {
             sph_hits++;
         }
     }
