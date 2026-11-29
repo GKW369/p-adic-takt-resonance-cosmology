@@ -44,7 +44,7 @@ Conventional game physics engines rely on IEEE-754 floating-point arithmetic (`f
 
 | Function | Description |
 | :--- | :--- |
-| `ptrc_gc_init(world, seed)` | Initializes the 3D windtunnel domain, `60,000` `1+12` clusters, and the initial 64-bit lockstep hash. |
+| `ptrc_gc_init(world, seed)` | Initializes the 3D windtunnel domain, `30,000` `1+12` clusters, and the initial 64-bit lockstep hash. |
 | `ptrc_gc_step_tick(world)` | Advances the simulation by one deterministic tick (via adaptive `1..8` sector engines), updates hit counters, and verifies `tunneling_escapes == 0`. |
 | `ptrc_gc_compute_lockstep_hash(world)` | Computes the deterministic 64-bit state checksum across all active bodies. |
 | `ptrc_gc_render_rgb24(world, w, h, out)` | Renders the observer perspective into `0x00`-free RGB24 (`1920 × 1080`). |
