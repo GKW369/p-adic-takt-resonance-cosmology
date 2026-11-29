@@ -206,7 +206,8 @@ class PtrcFullHdLiveObserver:
         os._exit(0)
 
     def run(self) -> int:
-        self.after_id = self.root.after(5, self.update_loop)
+        self.root.update()
+        self.after_id = self.root.after(1, self.update_loop)
         self.root.mainloop()
         return 0
 
