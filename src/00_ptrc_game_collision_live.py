@@ -66,7 +66,7 @@ def build_gc_lib(build_dir: Path) -> ctypes.CDLL:
     cmd = [
         "gcc",
         "-std=c11",
-        "-O2",
+        "-O3", "-march=native", "-funroll-loops",
         "-pthread",
         "-Wall",
         "-Wextra",
@@ -100,6 +100,8 @@ def build_gc_lib(build_dir: Path) -> ctypes.CDLL:
 
     lib.ptrc_gc_wipe.argtypes = [ctypes.POINTER(CPtrcGcWorld)]
     lib.ptrc_gc_wipe.restype = None
+    if hasattr(lib, "ptrc_x11_present_rgb24"): lib.ptrc_x11_present_rgb24.argtypes = [ctypes.c_uint64, ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint8)]
+    if hasattr(lib, "ptrc_x11_present_rgb24"): lib.ptrc_x11_present_rgb24.restype = ctypes.c_int
     return lib
 
 
@@ -154,22 +156,44 @@ class PtrcGameCollisionLiveViewer:
         self.start_time = time.perf_counter()
 
         self.root = tk.Tk()
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
+        self.width = max(640, (int(self.root.winfo_screenwidth()) // 2) * 2)
+        self.height = max(360, (int(self.root.winfo_screenheight()) // 2) * 2)
         self.root.attributes("-fullscreen", True)
         self.root.title("pTRC Light-Universe Engine v4.6.0 — 3D Crystal Wind-Tunnel & Collision Showcase (1920x1080)")
         self.root.configure(bg="#010206")
         self.root.geometry(f"{self.root.winfo_screenwidth()}x{self.root.winfo_screenheight()}+0+0")
 
+        hb = f"P6\n{self.width} {self.height}\n255\n".encode("ascii")
+        self.header_len = len(hb)
+        self.rgb_len = self.width * self.height * 3
+        self.ppm_buf = (ctypes.c_uint8 * (self.header_len + self.rgb_len))()
+        ctypes.memmove(self.ppm_buf, hb, self.header_len)
+        self.rgb_ptr = ctypes.cast(ctypes.byref(self.ppm_buf, self.header_len), ctypes.POINTER(ctypes.c_uint8))
         self.photo = tk.PhotoImage(width=self.width, height=self.height)
+        self.lbl_top = tk.Label(self.root, text="pTRC", fg="#55F5FF", bg="#050810", font=("DejaVu Sans Mono", 11, "bold"), anchor="w", padx=12)
+        self.lbl_top.place(x=0, y=0, relwidth=1.0)
+        self.lbl_bot = tk.Label(self.root, text="LOCKSTEP-OK", fg="#FFB84D", bg="#050810", font=("DejaVu Sans Mono", 11, "bold"), anchor="w", padx=12)
+        self.lbl_bot.place(x=0, y=24, relwidth=1.0); self.lbl_top.lift(); self.lbl_bot.lift()
         self.canvas = tk.Canvas(self.root, width=self.width, height=self.height, bg="#010206", highlightthickness=0)
-        self.canvas.pack(fill=tk.BOTH, expand=True)
+        self.canvas.pack(fill=tk.BOTH, expand=True); self.lbl_top.lift(); self.lbl_bot.lift()
         self.image_item = self.canvas.create_image(0, 0, anchor=tk.NW, image=self.photo)
 
-        self.hud_top = self.canvas.create_rectangle(14, 14, 1904, 76, fill="#08101E", outline="#2563EB")
+        
         self.hud_top_txt = self.canvas.create_text(
-            24, 31, anchor=tk.W, fill="#93C5FD", font=("Consolas", 10, "bold"), text="Initializing..."
+            24, 31, anchor=tk.W, fill="#93C5FD", font=("Consolas", 10, "bold"), text=""
         )
         self.hud_bot_txt = self.canvas.create_text(
-            24, 57, anchor=tk.W, fill="#6EE7B7", font=("Consolas", 10, "bold"), text="Computing deterministic lockstep..."
+            24, 57, anchor=tk.W, fill="#6EE7B7", font=("Consolas", 10, "bold"), text=""
         )
 
         self.root.bind("<space>", lambda _e: setattr(self, "paused", not self.paused))
@@ -239,7 +263,8 @@ class PtrcGameCollisionLiveViewer:
             rc = self.lib.ptrc_gc_render_rgb24(ctypes.byref(self.world), self.width, self.height, self.rgb_ptr)
             t_rend = time.perf_counter()
 
-            self.photo.configure(data=bytes(self.ppm_buf))
+            if (self.lib.ptrc_x11_present_rgb24(self.canvas.winfo_id(), self.width, self.height, self.rgb_ptr) if hasattr(self.lib, "ptrc_x11_present_rgb24") else 0) != 1:
+                self.photo.configure(data=bytes(self.ppm_buf))
 
             phys_ms = ((t_phys - t0) * 1000.0) / self.steps_per_frame
             rend_ms = (t_rend - t_phys) * 1000.0
@@ -248,16 +273,14 @@ class PtrcGameCollisionLiveViewer:
             elapsed = max(0.001, time.perf_counter() - self.start_time)
             w = self.world
 
-            self.canvas.itemconfigure(
-                self.hud_top_txt,
+            self.lbl_top.config(
                 text=(
                     f"TIME:{elapsed:06.1f}s | TICK:{w.sim.takt_counter:,} | CRYSTALS:{w.active_crystal_nodes:,} | "
-                    f"ENG:{w.sim.assigned_engines}/8 | C11-PHYS:{phys_ms:.2f}ms | ZBUF:{rend_ms:.1f}ms | C11-MAX:{c_fps:.1f} FPS"
+                    f"ENG:{w.sim.assigned_engines}/8 | C11-PHYS:{phys_ms:5.2f}ms | ZBUF:{rend_ms:5.1f}ms | C11-MAX:{c_fps:5.1f} FPS"
                 ),
             )
             stall_info = "STALL" if rc == PTRC_RENDER_STALL else "LOCKSTEP-OK"
-            self.canvas.itemconfigure(
-                self.hud_bot_txt,
+            self.lbl_bot.config(
                 text=(
                     f"TOTAL COLLISIONS:{w.total_collisions:,} | RIGID PYRAMID:{w.rigid_pyramid_hits:,} | "
                     f"RIGID SPHERE:{w.rigid_sphere_hits:,} | CLUSTER-COL:{w.particle_collisions:,} | "
@@ -282,7 +305,8 @@ class PtrcGameCollisionLiveViewer:
         os._exit(0)
 
     def run(self) -> int:
-        self.after_id = self.root.after(5, self.update_loop)
+        self.root.update()
+        self.after_id = self.root.after(1, self.update_loop)
         self.root.mainloop()
         return 0
 
