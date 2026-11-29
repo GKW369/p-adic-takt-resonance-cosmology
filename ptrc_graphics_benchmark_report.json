@@ -1,0 +1,46 @@
+{
+  "version": "4.5.0",
+  "cpu_cores": 4,
+  "resolution": "1920x1080",
+  "agents_1_plus_12": 30000,
+  "total_crystals": 390000,
+  "parallel_engines": 8,
+  "elapsed_seconds": 3.005,
+  "total_frames": 99,
+  "total_takts": 198,
+  "total_collisions": 927978,
+  "takts_per_sec": 65.89,
+  "avg_fps": 32.95,
+  "collisions_per_sec": 308819.0,
+  "crystal_updates_per_sec": 25697846.0,
+  "zero_byte_violations": 0,
+  "latency_ms": {
+    "physics_takt": {
+      "mean": 2.134,
+      "std": 0.198,
+      "median": 2.092,
+      "min": 1.846,
+      "max": 2.66,
+      "p95": 2.619,
+      "p99": 2.66
+    },
+    "full_hd_render": {
+      "mean": 24.252,
+      "std": 0.795,
+      "median": 24.085,
+      "min": 22.805,
+      "max": 26.472,
+      "p95": 25.737,
+      "p99": 26.472
+    },
+    "total_frame": {
+      "mean": 28.53,
+      "std": 0.893,
+      "median": 28.379,
+      "min": 26.774,
+      "max": 31.378,
+      "p95": 30.294,
+      "p99": 31.378
+    }
+  }
+}
