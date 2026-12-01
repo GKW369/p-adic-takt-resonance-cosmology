@@ -1,8 +1,20 @@
-/* ==============================================================================
- * pTRC Framework - Self-Learning 144-Facet Light Universe AI (C11 Implementation)
- * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
- * Licensed under GNU Affero General Public License v3.0 (AGPL-3.0).
- * ============================================================================== */
+/* # ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+#
+# LICENSE & LIABILITY NOTICE:
+# Academic, non-commercial research and evaluation is permitted strictly under 
+# the terms of the GNU Affero General Public License version 3 (AGPLv3).
+# For the complete, unedited license text see: https://gnu.org
+#
+# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
+# integration requires a separate, individually negotiated commercial infrastructure 
+# waiver issued directly by the author.
+#
+# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
+# ============================================================================== */
 
 #include "ptrc_light_universe_ai.h"
 #include <string.h>
@@ -48,7 +60,7 @@ int ptrc_lu_ai_init(ptrc_lu_ai_ctx_t *ai, uint64_t seed) {
     ai->adaptive_threshold = 96U;
     ai->total_drag_impulse = 1ULL;
     ai->learning_updates = 1ULL;
-    ai->evasions_triggered = 1ULL;
+    ai->evasions_triggered = 1ULL; memset(ai->viewport_sieve, 1, sizeof(ai->viewport_sieve)); ai->culled_edge_clusters = 0U;
     ai->lockstep_ai_hash = ptrc_lu_ai_compute_hash(ai);
     return PTRC_AI_OK;
 }
@@ -85,7 +97,7 @@ int ptrc_lu_ai_predict_collision_12(
         int32_t ny = by + (int32_t)k_ai_cub12[k * 3U + 1U];
         int32_t nz = bz + (int32_t)k_ai_cub12[k * 3U + 2U];
         uint32_t slot = ptrc_ai_slot(nx, ny, nz);
-        uint32_t facet = ((k * 12U) + (uint32_t)(sim->clock_phase_24 & 15U)) % PTRC_AI_FACETS;
+        uint32_t facet = PTRC_AI_FREE_FACET_START + (((k * 10U) + (uint32_t)(agent->state_byte & 31U) + (uint32_t)sim->clock_phase_24) % PTRC_AI_FREE_FACET_COUNT);
 
         uint32_t occ = (uint32_t)sim->cell_density[slot] + (uint32_t)sim->cell_cohesion[slot];
         uint32_t mem_penalty = 256U - (uint32_t)ai->facet_memory[slot];
@@ -112,7 +124,7 @@ int ptrc_lu_ai_step_learn(ptrc_lu_ai_ctx_t *ai, ptrc_gfx_ctx_t *sim) {
         ptrc_wind_agent_t *ag = &sim->agents[a];
         if (ag->impulse == 0U) continue;
         uint32_t slot = ptrc_ai_slot((int32_t)ag->x, (int32_t)ag->y, (int32_t)ag->z);
-        uint32_t facet = (a + (uint32_t)sim->takt_counter) % PTRC_AI_FACETS;
+        uint32_t facet = PTRC_AI_FREE_FACET_START + ((a + (uint32_t)ag->state_byte + (uint32_t)sim->takt_counter) % PTRC_AI_FREE_FACET_COUNT);
         uint8_t opt = (uint8_t)((ag->state_byte >> 5U) & 3U);
 
         if (opt == PTRC_OPTICS_OPAQUE || sim->cell_density[slot] > thresh) {
@@ -131,6 +143,14 @@ int ptrc_lu_ai_step_learn(ptrc_lu_ai_ctx_t *ai, ptrc_gfx_ctx_t *sim) {
         ai->learning_updates += 1ULL;
     }
 
+    uint32_t culled = 0U;
+    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a++) {
+        const ptrc_wind_agent_t *ag = &sim->agents[a]; int32_t persp = 1414 + (int32_t)ag->z;
+        if (ag->impulse == 0U || persp <= 120) { ai->viewport_sieve[a] = 0U; culled++; continue; }
+        int32_t py_norm = (((int32_t)ag->y * 1414) / persp), margin = 18 + (5200 / persp);
+        if (py_norm > (528 - margin) || py_norm < (-528 + margin)) { ai->viewport_sieve[a] = 0U; culled++; } else { ai->viewport_sieve[a] = 1U; }
+    }
+    ai->culled_edge_clusters = culled;
     ai->lockstep_ai_hash = ptrc_lu_ai_compute_hash(ai);
     return PTRC_AI_OK;
 }
@@ -139,4 +159,46 @@ void ptrc_lu_ai_wipe(ptrc_lu_ai_ctx_t *ai) {
     if (!ai) return;
     volatile uint8_t *p = (volatile uint8_t *)ai;
     for (size_t i = 0U; i < sizeof(*ai); i++) p[i] = 0xFFU;
+}
+
+
+void ptrc_ai_mirror_verify_and_learn(ptrc_ai_mirror_state_t *ms, int32_t pos_x, int32_t pos_y, int32_t pos_z, uint8_t state_byte, uint64_t takt) {
+    if (!ms) return;
+    /* (-1)-Sektor Spiegelung: Alle realen Raumkoordinaten muessen strikt positiv (>= 1) sein */
+    int32_t mir_x = -pos_x;
+    int32_t mir_y = -pos_y;
+    int32_t mir_z = -pos_z;
+    if (pos_x < 1 || pos_y < 1 || pos_z < 1 || (mir_x + pos_x) != 0 || (mir_y + pos_y) != 0 || (mir_z + pos_z) != 0) {
+        ms->mirror_parity_errors++;
+        return;
+    }
+    /* Diskrete Pi-Quadratur-Phase (Primorial 210, Takt 24, Invariante 156) */
+    uint32_t phase_210 = (uint32_t)(((uint64_t)(pos_x + pos_y + pos_z) * 1000ULL + takt) % 210ULL);
+    if (((phase_210 * 5U) % 24U) == 12U || (phase_210 % PTRC_AI_WIRMINGHAUS_LIMIT) == 0U) {
+        ms->resonance_156_hits++;
+    }
+    uint32_t f_pos = (uint32_t)((pos_x * 7 + pos_y * 13 + pos_z * 17) % 120);
+    uint32_t f_neg = 120U + f_pos; /* (-1)-Spiegelfacette */
+    int32_t delta = ((state_byte >> 5U) & 3U) == 2U ? 2 : -1;
+    ms->mirror_facets[f_pos] += delta;
+    ms->mirror_facets[f_neg] -= delta;
+    if (ms->mirror_facets[f_pos] > 156) ms->mirror_facets[f_pos] = 156;
+    if (ms->mirror_facets[f_pos] < -156) ms->mirror_facets[f_pos] = -156;
+    if (ms->mirror_facets[f_neg] > 156) ms->mirror_facets[f_neg] = 156;
+    if (ms->mirror_facets[f_neg] < -156) ms->mirror_facets[f_neg] = -156;
+}
+
+uint8_t ptrc_ai_decide_direction_12(const ptrc_ai_mirror_state_t *ms, int32_t pos_x, int32_t pos_y, int32_t pos_z, uint8_t current_dir) {
+    if (!ms) return (uint8_t)(current_dir % PTRC_AI_DIRECTIONS_12);
+    uint8_t best_dir = (uint8_t)(current_dir % PTRC_AI_DIRECTIONS_12);
+    int32_t best_score = -100000;
+    for (uint8_t d = 0U; d < PTRC_AI_DIRECTIONS_12; d++) {
+        uint32_t f_idx = (uint32_t)((pos_x + pos_y + pos_z + (int32_t)d * 19) % 120);
+        int32_t score = ms->mirror_facets[f_idx] - ms->mirror_facets[120U + f_idx];
+        if (score > best_score) {
+            best_score = score;
+            best_dir = d;
+        }
+    }
+    return best_dir;
 }
