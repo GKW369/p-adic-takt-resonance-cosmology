@@ -44,7 +44,7 @@ extern "C" {
 #define PTRC_MAX_ENGINES            8U
 
 #define PTRC_TUNNEL_HALF_X          960
-#define PTRC_TUNNEL_HALF_Y          540
+#define PTRC_TUNNEL_HALF_Y          538
 #define PTRC_TUNNEL_HALF_Z          1660
 
 #define PTRC_PYRAMID_CENTER_X       (-540)
