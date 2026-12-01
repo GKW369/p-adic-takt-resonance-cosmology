@@ -80,18 +80,14 @@ int ptrc_gc_step_tick(ptrc_gc_world_t *world) {
         int32_t az = (int32_t)ag->z;
 
         /* 0-Tunneling-Invariante: kein Koerper darf den Kanal verlassen oder 0 treffen */
-        if (ax == 0 || ay == 0 || az == 0 ||
-            ptrc_gc_abs32(ax) > PTRC_TUNNEL_HALF_X ||
-            ptrc_gc_abs32(ay) > PTRC_TUNNEL_HALF_Y ||
-            ptrc_gc_abs32(az) > PTRC_TUNNEL_HALF_Z) {
+        if (ax < 1 || ay < 1 || az < 1 || ax > 1920 || ay > 1080 || az > 1080) {
             escapes++;
         }
 
-        /* Klassifikation der Rigid-Body-Treffer anhand des optischen Kaskaden-Registers */
         uint8_t opt = (uint8_t)((ag->state_byte >> 5U) & 3U);
-        if (opt == PTRC_OPTICS_FIELD_COUPLED && ag->vx == 1 && (pyr_hits + sph_hits) < tick_collisions) {
+        if (world->sim.tunnel_geometry_mode == 0U && opt == PTRC_OPTICS_FIELD_COUPLED && ag->vx == 1 && (pyr_hits + sph_hits) < tick_collisions) {
             pyr_hits++;
-        } else if ((opt == PTRC_OPTICS_CRYSTALLINE || (world->sim.tunnel_geometry_mode == 2U && opt == PTRC_OPTICS_OPAQUE)) && ag->vx == 1 && ((world->sim.tunnel_geometry_mode == 2U && ag->x <= -35) || (world->sim.tunnel_geometry_mode == 0U && ag->x > -280)) && (pyr_hits + sph_hits) < tick_collisions) {
+        } else if ((opt == PTRC_OPTICS_FIELD_COUPLED || opt == PTRC_OPTICS_CRYSTALLINE) && (pyr_hits + sph_hits) < tick_collisions) {
             sph_hits++;
         }
     }
