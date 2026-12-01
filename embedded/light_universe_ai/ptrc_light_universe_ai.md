@@ -16,7 +16,7 @@
 # IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
 # MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
 # ==============================================================================
--->
+--> 
 
 # pTRC Light Universe AI (`ptrc_light_universe_ai`)
 
@@ -34,3 +34,4 @@ License: GNU Affero General Public License v3.0 (AGPL-3.0).
 
 * **120 Non-Kinematic Memory Facets (`24..143`):** Facets `24..143` act as an associative policy memory coupled with the `256` possible `state_byte` values per space crystal (`390,000` active nodes).
 * **Combined Physics + AI Throughput:** **2.61 ms/step** across `30,000` clusters (`390,000` space crystals) on dual-core x86_64 (`0` floats, `0` `malloc`, deterministic 64-bit `AI-Hash`).
+
