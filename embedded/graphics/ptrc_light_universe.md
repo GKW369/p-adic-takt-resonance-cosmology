@@ -1,26 +1,9 @@
-<!--
-# ==============================================================================
-# pTRC Framework - Discrete 1-Bit Integer Physics Engine
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
-#
-# LICENSE & LIABILITY NOTICE:
-# Academic, non-commercial research and evaluation is permitted strictly under 
-# the terms of the GNU Affero General Public License version 3 (AGPLv3).
-# For the complete, unedited license text see: https://gnu.org
-#
-# ANY COMMERCIAL DEPLOYMENT, production utilization, or proprietary enterprise 
-# integration requires a separate, individually negotiated commercial infrastructure 
-# waiver issued directly by the author.
-#
-# WARRANTY DISCLAIMER: THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR
-# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE SYSTEMATICALLY DISCLAIMED.
-# ==============================================================================
--->
-
 # pTRC Light Universe — Discrete 1-Bit Integer Physics & Observer Graphics (`v4.6.0`)
 
 **144-Facet Crystal Anisotropy, Supercompact 1+12 Space Lattice & Adaptive Multi-Engine Windtunnel**  
+Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.  
+License: GNU Affero General Public License v3.0 (AGPL-3.0).
+
 ---
 
 ## 1. Architectural Overview (`v4.6.0`)
@@ -44,11 +27,11 @@
 
 ---
 
-## 3. 3D Windtunnel Dimensions (`32 cm × 18 cm × 8 cm`)
+## 3. 3D Windtunnel Dimensions (`1920 × 1080 × 1080 (16:9 Full-HD Depth-Matched)`)
 
 | Component | Physical Dimensions | Zero-Free Lattice (\(\mathbb{Z}^3 \setminus \{0\}\)) | Physical Role |
 | :--- | :--- | :--- | :--- |
-| **Windtunnel Volume** | **32 cm × 18 cm × 8 cm** | `X ∈ [-960..+960]`, `Y ∈ [-540..+540]`, `Z ∈ [-240..+240]` | Laminar inflow at left boundary (`-X`), outflow & recirculation at right (`+X`) |
+| **Windtunnel Volume** | **1920 × 1080 × 1080 (16:9 Full-HD Depth-Matched)** | `X ∈ [-960..+960]`, `Y ∈ [-540..+540]`, `Z ∈ [-240..+240]` | Laminar inflow at left boundary (`-X`), outflow & recirculation at right (`+X`) |
 | **Fluid Molecule Agents** | **30,000 Clusters** | **1+12 = 13 crystals each** (`390,000` active crystals) | Momentum exchange across `65,536` FCC slots + `144`-facet anisotropic scattering |
 | **Rotating 3D Pyramid** | **Height 9.0 cm, Base 6.4 cm** | Center `X = -320, Y = 0, Z = +55` (`3,288` sub-angular steps) | Positioned `0.9 cm` toward rear wall (`0.6 cm` front flow clearance), splitting primary inflow |
 | **Rotating 3D Sphere** | **Ø 5.8 cm** (`R = 175`) | Center `X = +320, Y = -140, Z = +75` | Suspended `1.25 cm` toward rear wall (`2.3 cm` front flow clearance) with zero wall friction & balanced impact rate |
