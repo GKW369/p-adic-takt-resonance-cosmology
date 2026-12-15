@@ -146,14 +146,14 @@ class PtrcGameCollisionLiveViewer:
         self.root.bind("<KeyPress-3>", lambda _e: setattr(self, "target_dt", 0.001))
         for k in ("<plus>", "<KP_Add>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", min(137, self.ticks_per_frame + 1)) if self.target_dt <= 0.017 else setattr(self, "target_dt", max(1.0/60.0, self.target_dt - 0.008)))
         for k in ("<minus>", "<KP_Subtract>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", max(1, self.ticks_per_frame - 1)) if self.ticks_per_frame > 1 else setattr(self, "target_dt", min(0.10, self.target_dt + 0.008)))
-        self.root.bind("<Left>", lambda _e: self._rotate_cam(-32, 0))
-        self.root.bind("<Right>", lambda _e: self._rotate_cam(32, 0))
-        self.root.bind("<Up>", lambda _e: self._rotate_cam(0, -24))
-        self.root.bind("<Down>", lambda _e: self._rotate_cam(0, 24))
-        self.root.bind("a", lambda _e: self._rotate_cam(-32, 0))
-        self.root.bind("d", lambda _e: self._rotate_cam(32, 0))
-        self.root.bind("w", lambda _e: self._rotate_cam(0, -24))
-        self.root.bind("s", lambda _e: self._rotate_cam(0, 24))
+        self.root.bind("<Left>", lambda _e: self._rotate_cam(-dy, 0))
+        self.root.bind("<Right>", lambda _e: self._rotate_cam(dy, 0))
+        self.root.bind("<Up>", lambda _e: self._rotate_cam(0, -dp))
+        self.root.bind("<Down>", lambda _e: self._rotate_cam(0, dp))
+        self.root.bind("a", lambda _e: self._rotate_cam(-dy, 0))
+        self.root.bind("d", lambda _e: self._rotate_cam(dy, 0))
+        self.root.bind("w", lambda _e: self._rotate_cam(0, -dp))
+        self.root.bind("s", lambda _e: self._rotate_cam(0, dp))
         for k in ("v", "V"): self.root.bind(k, lambda _e: (setattr(self.world.sim, "cam_yaw_idx", 0), setattr(self.world.sim, "cam_pitch_idx", 0 if self.world.sim.cam_pitch_idx else 548)))
         for k in ("n", "N"): self.root.bind(k, lambda _e: (setattr(self, "netcode_only", not self.netcode_only), setattr(self, "ticks_per_frame", 32 if self.netcode_only else 1)))
         self.root.protocol("WM_DELETE_WINDOW", self.close)
@@ -195,7 +195,7 @@ class PtrcGameCollisionLiveViewer:
         elif self.use_hud:
             line1 = (
                 f"pTRC GAME-COLLISION C11 (0-FLOAT) | CRYSTALS: {w.active_crystal_nodes:,} (60k x 1+12) | "
-                f"C11-PHYS: {phys_ms:.2f}ms | ZBUF: {rend_ms:.1f}ms | C11-MAX: {c11_fps:.1f} FPS"
+                f"C11-PHYS: {phys_ms:05.2f}ms | ZBUF: {rend_ms:04.1f}ms | C11-MAX: {c11_fps:05.1f} FPS"
             )
             line2 = (
                 f"TIME: {sim_sec:06.1f}s | TICK: {w.sim.takt_counter:,} | "
@@ -231,12 +231,13 @@ class PtrcGameCollisionLiveViewer:
         while not self.closing:
             self.update_loop()
             if hasattr(self.lib, "ptrc_x11_poll_key"):
-                ks = int(self.lib.ptrc_x11_poll_key())
+                raw_ks = int(self.lib.ptrc_x11_poll_key()); slow = bool(raw_ks & 0x10000); ks = raw_ks & 0xFFFF; dy = 3 if slow else 14; dp = 2 if slow else 10
                 if ks == 0xFF1B:  # ESC
                     self.close()
                     break
                 elif ks in (0x0076, 0x0056): self.world.sim.cam_yaw_idx = 0; self.world.sim.cam_pitch_idx = 0 if self.world.sim.cam_pitch_idx else 360
                 elif ks in (0x006E, 0x004E): self.netcode_only = not self.netcode_only; self.ticks_per_frame = 32 if self.netcode_only else 1
+                elif ks in (0x0072, 0x0052): self.world.sim.cam_yaw_idx = 0; self.world.sim.cam_pitch_idx = 0
                 elif ks == 0x0020:  # Space
                     self.paused = not self.paused
                 elif ks == 0x0031:  # 1
@@ -258,13 +259,13 @@ class PtrcGameCollisionLiveViewer:
                     else:
                         self.target_dt = min(0.10, self.target_dt + 0.008)
                 elif ks in (0xFF51, 0x0061):  # Left / a
-                    self._rotate_cam(-32, 0)
+                    self._rotate_cam(-dy, 0)
                 elif ks in (0xFF53, 0x0064):  # Right / d
-                    self._rotate_cam(32, 0)
+                    self._rotate_cam(dy, 0)
                 elif ks in (0xFF52, 0x0077):  # Up / w
-                    self._rotate_cam(0, -24)
+                    self._rotate_cam(0, -dp)
                 elif ks in (0xFF54, 0x0073):  # Down / s
-                    self._rotate_cam(0, 24)
+                    self._rotate_cam(0, dp)
             now = time.perf_counter()
             rem = self.next_frame_t - now
             if rem > 0.001:

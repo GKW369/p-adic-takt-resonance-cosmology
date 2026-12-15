@@ -43,8 +43,8 @@ static const char *VS =
     "  uint m=(st>>5u)&3u;\n"
     "  float h=((st&0x80u)!=0u)?0.72:1.15;\n"
     "  if(st==0xFFu){ col=vec3(0.22,0.52,0.82)*td; }\n"
-    "  else if(st==0xFEu){ col=vec3(0.22,0.08,0.52)*td; }\n"
-    "  else if(st>=0xF0u && st<=0xFDu){ col=vec3(1.0,0.76,0.20)*td*(0.24+0.76*float(st-0xF0u)/13.0); }\n"
+    "  else if(st==0xFEu){ col=vec3(0.84,0.52,0.12)*td; }\n"
+    "  else if(st>=0xF0u && st<=0xFDu){ col=vec3(0.46,0.50,0.57)*td*(0.20+0.80*float(st-0xF0u)/13.0); }\n"
     "  else if(m==0u){ col=vec3(1.0,0.04,0.68+0.20*td)*td*h; }\n"
     "  else{ col=vec3(0.24,0.68,0.98)*td*h; }\n"
     "}";
@@ -227,15 +227,28 @@ int ptrc_gpu_gl_render(void *dpy, unsigned long parent_win, ptrc_gc_world_t *w, 
         {0x1E,0x20,0x20,0x3E,0x21,0x21,0x1E}, {0x1E,0x21,0x21,0x1F,0x01,0x01,0x1E}
     };
     /* Langsamer, majestätischer Lauf von RECHTS (+190) nach LINKS (-190): G taucht rechts auf! */
-    int32_t shift_x = 340 - (int32_t)(((w->sim.takt_counter * 3ULL) >> 3ULL) % 940ULL);
+    (void)ru; (void)rv;
+    int32_t su, sv;
+    static const int16_t Q64[65] = {1024,1024,1023,1021,1019,1016,1013,1009,1004,999,993,987,980,972,964,955,946,936,926,915,903,891,878,865,851,837,822,807,792,775,759,742,724,706,688,669,650,630,610,590,569,548,526,505,483,460,438,415,392,369,345,321,297,273,249,224,200,175,150,125,100,75,50,25,0};
+    uint32_t fine = (uint32_t)((2048ULL - (w->sim.takt_counter & 2047ULL)) & 2047ULL);
+    uint32_t a0 = fine >> 3U, a1 = (a0 + 1U) & 255U;
+    int32_t frac = (int32_t)(fine & 7U);
+    uint32_t q0 = a0 >> 6U, i0 = a0 & 63U, q1 = a1 >> 6U, i1 = a1 & 63U;
+    int32_t c0 = Q64[i0], s0 = Q64[64U - i0], c1 = Q64[i1], s1 = Q64[64U - i1];
+    int32_t u0 = (q0==0U)?c0:(q0==1U)?-s0:(q0==2U)?-c0:s0, v0 = (q0==0U)?s0:(q0==1U)?c0:(q0==2U)?-s0:-c0;
+    int32_t u1 = (q1==0U)?c1:(q1==1U)?-s1:(q1==2U)?-c1:s1, v1 = (q1==0U)?s1:(q1==1U)?c1:(q1==2U)?-s1:-c1;
+    su = u0 + (((u1 - u0) * frac) >> 3);
+    sv = v0 + (((v1 - v0) * frac) >> 3);
     for (uint32_t s = 0U; s < cached_sph; s++) {
         int32_t dx = SRAW[s * 3U], dy = SRAW[s * 3U + 1U], dz = SRAW[s * 3U + 2U];
         if ((dx * bx + dy * by + dz * bz) < -8192) continue;
-        int32_t vz = (bz < 0) ? -dz : dz; int32_t vx = (bz < 0) ? dx : -dx; int32_t lit = 7 + ((-vx * 165 - dy * 145 + vz * 205) >> 13);
+        int32_t lit = 7 + ((-dx * 165 - dy * 145 - dz * 205) >> 13);
         if (lit < 1) lit = 1; else if (lit > 13) lit = 13;
         uint8_t st = (uint8_t)(0xF0U + (uint8_t)lit);
-        int32_t dx2 = dx * dx; int32_t arc_x = (dx * (4622500 - 31 * dx2)) / (4622500 - 64 * dx2); int32_t tx = arc_x - shift_x;
-        if (vz >= 0 && dy >= -21 && dy < 21 && tx >= 0 && tx < 252) {
+        int32_t rx = (dx * su + dz * sv) >> 10, rz = (-dx * sv + dz * su) >> 10;
+        int32_t rx2 = rx * rx; int32_t arc_x = (rx * (4622500 - 31 * rx2)) / (4622500 - 64 * rx2);
+        int32_t tx = arc_x + 126;
+        if (rz < 0 && dy >= -21 && dy < 21 && tx >= 0 && tx < 252) {
             int32_t ux = tx / 6, row = (dy + 21) / 6, ch = ux / 7, col = ux % 7;
             if (ch >= 0 && ch < 6 && col < 6 && (GKW[ch][row] & (1U << (5 - col)))) st = 0xFEU;
         }
