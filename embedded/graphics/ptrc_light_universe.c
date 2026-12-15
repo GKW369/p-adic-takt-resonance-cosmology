@@ -1,3 +1,4 @@
+
 /* ==============================================================================
  * pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
  * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
@@ -206,6 +207,7 @@ static inline int ptrc_point_in_crystal_sphere(int32_t px, int32_t py, int32_t p
     return (q <= (PTRC_SPHERE_RADIUS * PTRC_SPHERE_RADIUS)) ? 1 : 0;
 }
 
+static uint8_t g_prev_impulse[PTRC_OCCUPANCY_SLOTS];
 int ptrc_gfx_init(ptrc_gfx_ctx_t *ctx, uint64_t seed) {
     if (!ctx) return PTRC_GFX_ERR;
 
@@ -221,13 +223,10 @@ int ptrc_gfx_init(ptrc_gfx_ctx_t *ctx, uint64_t seed) {
         ctx->sponge[f] = ptrc_z_no_zero(raw);
     }
 
-    for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s++) {
-        ctx->cell_impulse[s] = 1U;
-        ctx->cell_density[s] = 1U;
-        ctx->cell_cohesion[s] = 1U;
-    }
+    for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s += 2U) { uint8_t a0 = ctx->cell_impulse[s], b0 = ctx->cell_impulse[s + 1U]; if (a0 > b0) { uint8_t d = (uint8_t)((a0 - b0) >> 2U); ctx->cell_impulse[s] = (uint8_t)(a0 - d); ctx->cell_impulse[s + 1U] = (uint8_t)(b0 + d); } else if (b0 > a0) { uint8_t d = (uint8_t)((b0 - a0) >> 2U); ctx->cell_impulse[s + 1U] = (uint8_t)(b0 - d); ctx->cell_impulse[s] = (uint8_t)(a0 + d); } }
+    memcpy(g_prev_impulse, ctx->cell_impulse, PTRC_OCCUPANCY_SLOTS);
 
-    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a++) {
+    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a++) { if (a >= 161538U) { ctx->agents[a].impulse = 0U; continue; }
         uint64_t rx_u = ptrc_u64_no_zero((rng ^ ((uint64_t)a * 11400714819323198485ULL)) * 2862933555777941757ULL + 3037000493ULL);
         uint64_t ry_u = ptrc_u64_no_zero((rx_u ^ ((uint64_t)a * 3202034522624059733ULL)) * 3935559000370003845ULL + 2691343689449507681ULL);
         uint64_t rz_u = ptrc_u64_no_zero((ry_u ^ ((uint64_t)a * 6364136223846793005ULL)) * 1442695040888963407ULL + 1013904223ULL);
@@ -242,7 +241,7 @@ int ptrc_gfx_init(ptrc_gfx_ctx_t *ctx, uint64_t seed) {
     ctx->clock_phase_24 = 1U;
     ctx->observer_sub_takt = 1U;
     ctx->pyramid_angle_idx = 0U;
-    ctx->tunnel_geometry_mode = 0U;
+    ctx->tunnel_geometry_mode = 2U;
     ctx->cam_yaw_idx = 0U;
     ctx->cam_pitch_idx = 0U;
     ctx->active_load = 1024U;
@@ -271,16 +270,17 @@ typedef struct {
     uint32_t bound_out;
 } ptrc_worker_args_t;
 
-static uint16_t g_press_grid[32][18][16];
+static uint16_t __attribute__((unused)) g_press_grid[32][18][16];
 static inline uint64_t ptrc_dish_sqrt(uint64_t n){uint64_t x=n,y=(x+1ULL)>>1;while(y<x){x=y;y=(x+n/x)>>1;}return x;}
 static inline int ptrc_in_sphere_with_cone(int32_t x,int32_t y,int32_t z,int32_t cx,int32_t cy,int32_t cz,int32_t r,int32_t ru,int32_t rv,int32_t pad){int32_t dx=x-cx,dy=y-cy,dz=z-cz,ro=r+pad;int64_t q=(int64_t)dx*dx+(int64_t)dy*dy+(int64_t)dz*dz;if(q>(int64_t)ro*ro)return 0;int32_t lx=(dx*ru+dz*rv)>>10,lz=(-dx*rv+dz*ru)>>10;int64_t prj=(int64_t)lx*(-55LL)+(int64_t)dy*(-22LL)+(int64_t)lz*(-80LL);if(prj>0LL&&prj*prj>8911LL*q){int64_t da=prj/100LL,p2=q-da*da,pp=(p2>0LL)?(int64_t)ptrc_dish_sqrt((uint64_t)p2):0LL,mp=((int64_t)r*33LL)/100LL,dr=((int64_t)r*944LL)/1000LL,dt=((int64_t)r*740LL)/1000LL,dc=dr-((mp-pp)*(dr-dt))/(mp?mp:1LL);int64_t cr=ptrc_dish_sqrt((uint64_t)(dc*dc+p2))+(int64_t)pad;return(q<=cr*cr)?1:0;}return 1;}
 static inline int ptrc_in_concave_dish(int32_t dx,int32_t dy,int32_t dz,int32_t r){int64_t proj=(int64_t)dx*(-75LL)+(int64_t)dy*(-35LL)+(int64_t)dz*(-56LL);if(proj<=0LL)return 0;int64_t d2=(int64_t)dx*dx+(int64_t)dy*dy+(int64_t)dz*dz;if(proj*proj<=8911LL*d2)return 0;int64_t rd=(int64_t)ptrc_dish_sqrt((uint64_t)d2),rh=r,da=proj/100LL,p2=d2-da*da,pp=(p2>0LL)?(int64_t)ptrc_dish_sqrt((uint64_t)p2):0LL,mp=(r*56LL)/100LL;if(mp<1LL)mp=1LL;return rd>(rh-((mp-pp)*(r*10LL))/(100LL*mp))?1:0;}
+static inline uint32_t ptrc_isqrt32(uint32_t v);
 static void ptrc_process_agent_range(ptrc_worker_args_t *w) {
     ptrc_gfx_ctx_t *ctx = w->ctx;
     uint32_t collisions = 0U;
     uint32_t obstacle_hits = 0U;
     uint32_t bound_cnt = 0U;
-    uint32_t phase_24 = ctx->clock_phase_24;
+    uint32_t phase_24 = ctx->clock_phase_24; (void)phase_24; (void)phase_24;
     uint8_t local_impulse[PTRC_OCCUPANCY_SLOTS];
     uint8_t local_density[PTRC_OCCUPANCY_SLOTS];
     uint8_t local_cohesion[PTRC_OCCUPANCY_SLOTS];
@@ -296,270 +296,76 @@ static void ptrc_process_agent_range(ptrc_worker_args_t *w) {
         local_vz[s] = 1;
     }
 
+    (void)local_density; (void)local_cohesion; (void)local_vx; (void)local_vy; (void)local_vz; (void)ptrc_point_in_square_pyramid; (void)PTRC_JUNCTION_DIRS_24;
     for (uint32_t a = w->start_idx; a < w->end_idx; a++) {
         ptrc_wind_agent_t *ag = &ctx->agents[a];
-        uint32_t sym_bit = a + (uint32_t)ctx->takt_counter;
         if (ag->impulse == 0U) continue;
-        uint32_t is_cohesive = (uint32_t)((ag->state_byte >> 7U) & 1U);
-        if (is_cohesive != 0U) {
-            bound_cnt++;
-        }
+        if (((ag->state_byte >> 7U) & 1U) != 0U) bound_cnt++;
 
-        /* Luft-Spezies nach realer Zusammensetzung: 78% N2, 21% O2, 1% Edelgase & Spurengase (H2O-Dipol) */
-        uint32_t spec_mod = a % 100U;
-        uint32_t is_noble_trace = (spec_mod == 0U) ? 1U : 0U;
-        uint32_t is_o2 = (!is_noble_trace && spec_mod <= 21U) ? 1U : 0U; (void)is_o2;
+        int32_t ax = (int32_t)ag->x;
+        int32_t ay = (int32_t)ag->y;
+        int32_t az = (int32_t)ag->z;
 
-        /* Quantisierte Schwerkraft-Schichtung fuer schwerere O2- & Edelgas-Cluster im 24er-Takt */
-        int32_t eff_vy = 0;
-        int32_t eff_vz = 0;
-        if (is_noble_trace != 0U && ((phase_24 + a) % 12U) == 0U) eff_vy = 1;
-        
+        static const int8_t S12[12][3] = {{1,1,0},{1,-1,0},{-1,1,0},{-1,-1,0},{1,0,1},{1,0,-1},{-1,0,1},{-1,0,-1},{0,1,1},{0,1,-1},{0,-1,1},{0,-1,-1}};
+        uint8_t cd = (uint8_t)(ag->impulse & 0x0FU); if (cd < 1U || cd > 12U) cd = 1U;
+        int32_t sx = (ax <= 16) ? 4 : ((ag->vx < 1) ? 1 : ag->vx);
+        int32_t nx = ax + S12[cd - 1U][0] * sx, ny = ay + S12[cd - 1U][1], nz = az + S12[cd - 1U][2];
+        if (nx > 1920) { nx = 1 + (int32_t)((a + (uint32_t)ctx->takt_counter) & 15U); ag->vx = 5; }
+        if (nx < 1) { nx = 1; ag->impulse = (uint8_t)((ag->impulse & 0xF0U) | 1U); ag->vx = 4; }
+        if (ny > 1080) { ny = 1080; if (S12[cd - 1U][1] > 0) cd++; } else if (ny < 1) { ny = 1; if (S12[cd - 1U][1] < 0) cd--; }
+        if (nz > 1080) { nz = 1080; if (S12[cd - 1U][2] > 0) cd += 2U; } else if (nz < 1) { nz = 1; if (S12[cd - 1U][2] < 0) cd -= 2U; }
+        ag->impulse = (uint8_t)((ag->impulse & 0xF0U) | ((cd >= 1U && cd <= 12U) ? cd : 1U));
+        if (ny > 1080) { ny = 1080; ag->vy = -1; }
+        else if (ny < 1) { ny = 1; ag->vy = 1; }
+        if (nz > 1080) { nz = 1080; ag->vz = -1; }
+        else if (nz < 1) { nz = 1; ag->vz = 1; }
 
-        /* Geordnete Korkenzieher-Wirbelschleppe (Wingtip Vortex) vom abgeknickten Winglet bis zum Kanalende */
-        if (ctx->tunnel_geometry_mode == 1U) {
-            int32_t ax = (int32_t)ag->x, ay = (int32_t)ag->y, az = (int32_t)ag->z;
-            if (ax >= -340 && ax <= 240 && az >= -220 && az <= 140) {
-                int32_t span_t = az + 220;
-                int32_t x_l = -340 + ((span_t * 2) / 3);
-                int32_t ch = 540 - span_t;
-                if (ch < 60) ch = 60;
-                int32_t dx_w = ax - x_l;
-                if (dx_w >= 0 && dx_w <= ch) {
-                    int32_t y_surf = -40 + ((dx_w * 95) / ch);
-                    /* Coanda-Sog ueber dem Fluegel (zieht Luft eng an die Oberseite + leicht nach innen) */
-                    if (ay >= (y_surf - 75) && ay < y_surf) {
-                        eff_vy = 1;
-                        eff_vz = -1;
-                        ag->state_byte = ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, 28U);
-                    } else if (ay > y_surf && ay <= (y_surf + 65)) {
-                        /* Ueberdruck unter dem Fluegel drueckt Luft nach aussen (+Z) zum Winglet -> fuettert Vortex! */
-                        eff_vy = 1;
-                        eff_vz = 1;
-                        ag->state_byte = ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, 26U);
-                    }
-                }
-            }
-            if ((((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_TRANSLUCENT) && ax >= -120 && az >= 80) {
-                int32_t vy_c = ay + 150;
-                int32_t vz_c = az - 165;
-                if ((vy_c * vy_c + vz_c * vz_c) <= 13000) {
-                    eff_vy = (vz_c >= 0) ? -1 : 1;
-                    eff_vz = (vy_c >= 0) ? 1 : -1;
-                    ag->vy = (int16_t)eff_vy;
-                    ag->vz = (int16_t)eff_vz;
-                }
+        /* 2. Macro-crystal sphere (640, 540, 420, R=215) with open concave funnel cavity & outer boundary R=224 */
+        int32_t dx = nx - 640, dy = ny - 540, dz = nz - 420;
+        int64_t d2 = (int64_t)dx * dx + (int64_t)dy * dy + (int64_t)dz * dz;
+        int in_cone_hole = 0;
+        if (ctx->tunnel_geometry_mode == 2U && d2 <= (216LL * 216LL)) {
+            uint32_t t360 = (uint32_t)((ctx->takt_counter * 2ULL) & 1023ULL), q = t360 >> 8U, s256 = t360 & 255U;
+            int64_t t2 = (int64_t)s256 * s256, dn = 65536LL + t2;
+            int32_t c0 = (int32_t)((1024LL * (65536LL - t2)) / dn), s0 = (int32_t)((524288LL * s256) / dn);
+            int32_t su = (q==0U)?c0:((q==1U)?-s0:((q==2U)?-c0:s0)), sv = (q==0U)?s0:((q==1U)?c0:((q==2U)?-s0:-c0));
+            int32_t fax = (-563 * su - (-819) * sv) >> 10, fay = -225, faz = (-563 * sv + (-819) * su) >> 10;
+            int64_t d_ax = ((int64_t)dx * fax + (int64_t)dy * fay + (int64_t)dz * faz) >> 10;
+            if (d_ax > 141) {
+                int64_t r_cone = ((d_ax - 141) * 76) / 77 - 1;
+                if (r_cone > 0 && (d2 - d_ax * d_ax) < (r_cone * r_cone)) in_cone_hole = 1;
             }
         }
-
-        /* Quantisierte Schwerkraft-Schichtung fuer schwerere O2- & Edelgas-Cluster im 24er-Takt */
-        eff_vy = (int32_t)ag->vy;
-        eff_vz = (int32_t)ag->vz;
-        if (is_noble_trace != 0U && ((phase_24 + a) % 12U) == 0U) eff_vy = 1;
-        
-
-        /* Geordnete Korkenzieher-Wirbelschleppe (Wingtip Vortex) vom abgeknickten Winglet bis zum Kanalende */
-        if (ctx->tunnel_geometry_mode == 1U && (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_TRANSLUCENT)) {
-            /* Nur bereits am Fluegel/Winglet gestreute Teilchen unterliegen der Wirbel-Scherung (keine Initialzuendung!) */
-            int32_t vy_c = (int32_t)ag->y + 135;
-            int32_t vz_c = (int32_t)ag->z - 155;
-            if ((vy_c * vy_c + vz_c * vz_c) <= 11000) {
-                eff_vy = (vz_c >= 0) ? -1 : 1;
-                eff_vz = (vy_c >= 0) ? 1 : -1;
-                ag->vy = (int16_t)eff_vy;
-                ag->vz = (int16_t)eff_vz;
-            }
-        }
-
-        if(((ag->state_byte>>5U)&3U)==PTRC_OPTICS_TRANSLUCENT){uint8_t dec=(uint8_t)(ag->state_byte&0x1FU);ag->state_byte=(dec>2U)?ptrc_encode_1byte_cascade(1U,PTRC_OPTICS_TRANSLUCENT,(uint8_t)(dec-1U)):ptrc_encode_1byte_cascade(1U,PTRC_OPTICS_TRANSLUCENT,10U);}
-        int32_t step_x = (ag->vx > 0) ? 3 : (int32_t)ag->vx;
-        int32_t nx = ptrc_plichta_move((int32_t)ag->x, step_x);
-        int32_t q_y = (int32_t)((a % 9U) + 5U);
-        int32_t q_z = (int32_t)(((a >> 3U) % 11U) + 6U);
-        int32_t fib_wy = 0, fib_wz = 0, wake_active = 0;
-        /* Grenzschicht-Scherung & Rollwelle ueber die Kugel (insb. 3., 4. und 5. Groessenordnung) */
-        if (ctx->tunnel_geometry_mode == 2U || ctx->tunnel_geometry_mode == 0U) {
-            int32_t s_ox = (ctx->tunnel_geometry_mode == 2U) ? 640 : PTRC_SPHERE_CENTER_X;
-            int32_t s_oy = (ctx->tunnel_geometry_mode == 2U) ? 540 : PTRC_SPHERE_CENTER_Y;
-            int32_t s_oz = (ctx->tunnel_geometry_mode == 2U) ? 420 : PTRC_SPHERE_CENTER_Z;
-            int64_t s_rad = (ctx->tunnel_geometry_mode == 2U) ? 215LL : 165LL;
-            int64_t gdx = (int64_t)ag->x - (int64_t)s_ox;
-            int64_t gdy = (int64_t)ag->y - (int64_t)s_oy;
-            int64_t gdz = (int64_t)ag->z - (int64_t)s_oz;
-            int64_t gd2 = gdx * gdx + gdy * gdy + gdz * gdz;
-            int64_t outer_r = s_rad + 95LL;
-            if (gd2 > s_rad * s_rad && gd2 <= outer_r * outer_r) {
-                uint8_t ord_g = (uint8_t)(ag->state_byte & 7U);
-                uint32_t hg = (a * 2654435761U) ^ ((uint32_t)ctx->takt_counter * 1597334677U);
-                int64_t inner_r = s_rad + 42LL;
-                if (gd2 <= inner_r * inner_r) {
-                    step_x = 1;
-                    if (ord_g >= 2U) {
-                                                ag->state_byte = (uint8_t)((ag->state_byte & 0x9FU) | (PTRC_OPTICS_CRYSTALLINE << 5U));
-                    }
-                } else {
-                    step_x = ptrc_abs32(step_x) + 1;
-                }
-                int32_t roll_dir = (gdx >= 0) ? -1 : 1;
-                int32_t wave_osc = (((uint32_t)ctx->takt_counter / 4U + (uint32_t)(gdx / 28LL)) & 1U) ? 1 : -1;
-                if ((hg & 1U) == 0U) {
-                    fib_wy += roll_dir * ((gdy > 12) ? 1 : ((gdy < -12) ? -1 : 0)) + wave_osc;
-                    fib_wz += roll_dir * ((gdz > 12) ? 1 : ((gdz < -12) ? -1 : 0));
-                    wake_active = 1;
-                }
-            }
-        }
-        if (((ag->state_byte >> 5U) & 3U) == PTRC_OPTICS_CRYSTALLINE) {
-            int32_t v_ox = (ctx->tunnel_geometry_mode == 2U) ? 640 : ((ctx->tunnel_geometry_mode == 0U && ag->x > 50) ? PTRC_SPHERE_CENTER_X : PTRC_PYRAMID_CENTER_X);
-            int32_t v_oy = (ctx->tunnel_geometry_mode == 2U) ? 540 : ((ctx->tunnel_geometry_mode == 0U && ag->x > 50) ? PTRC_SPHERE_CENTER_Y : 0);
-            int32_t v_oz = (ctx->tunnel_geometry_mode == 2U) ? 420 : ((ctx->tunnel_geometry_mode == 0U && ag->x > 50) ? PTRC_SPHERE_CENTER_Z : 0);
-            int32_t dy_v = (int32_t)ag->y - v_oy;
-            int32_t dz_v = (int32_t)ag->z - v_oz;
-            if (ag->x > v_ox) {
-                wake_active = 1;
-                int32_t dx_w = (int32_t)ag->x - v_ox;
-                uint32_t h = (a * 2654435761U) ^ ((uint32_t)ctx->takt_counter * 2246822519U);
-                int32_t diff_y = ((h & 3U) == 0U) ? 1 : (((h & 3U) == 1U) ? -1 : 0);
-                int32_t diff_z = (((h >> 2U) & 3U) == 0U) ? 1 : ((((h >> 2U) & 3U) == 1U) ? -1 : 0);
-                if (dx_w < 310) {
-                    int32_t pull_y = (ptrc_abs32(dy_v) > 8 && (((h >> 4U) % 2U) == 0U)) ? ((dy_v > 0) ? -2 : 2) : 0;
-                    int32_t pull_z = (ptrc_abs32(dz_v) > 8 && (((h >> 6U) % 2U) == 0U)) ? ((dz_v > 0) ? -2 : 2) : 0;
-                    fib_wy = pull_y + diff_y;
-                    fib_wz = pull_z + diff_z;
-                    step_x = (dx_w < 190) ? 1 : 2;
-                } else {
-                    int32_t wide_y = (((h >> 8U) & 7U) == 0U) ? 2 : ((((h >> 8U) & 7U) == 1U) ? -2 : diff_y);
-                    int32_t wide_z = (((h >> 11U) & 7U) == 0U) ? 2 : ((((h >> 11U) & 7U) == 1U) ? -2 : diff_z);
-                    fib_wy = wide_y + ((((uint32_t)ctx->takt_counter + a) % 13U == 0U) ? 1 : 0);
-                    fib_wz = wide_z;
-                    step_x = 3;
-                }
-            } else if (ag->x <= v_ox && (ptrc_abs32(dy_v) > 180 || ptrc_abs32(dz_v) > 180)) {
-                step_x = ptrc_abs32(step_x) + 1;
-            }
-        }
-        int32_t step_y = wake_active ? fib_wy : ((((uint32_t)ctx->takt_counter + a) % (uint32_t)q_y == 0U) ? (int32_t)ag->vy : 0);
-        int32_t step_z = wake_active ? fib_wz : ((((uint32_t)ctx->takt_counter + (a >> 1U)) % (uint32_t)q_z == 0U) ? (int32_t)ag->vz : 0);
-        int32_t ny = (step_y != 0) ? ptrc_plichta_move((int32_t)ag->y, step_y) : (int32_t)ag->y;
-        int32_t nz = (step_z != 0) ? ptrc_plichta_move((int32_t)ag->z, step_z) : (int32_t)ag->z;
-
-        if (0 && ctx->tunnel_geometry_mode == 2U && nx > -260 && (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_TRANSLUCENT) && (((a + (uint32_t)ctx->takt_counter) & 15U) == 0U) && ((ny * ny + nz * nz) < (245 * 245))) {
-            collisions++;
-            if (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_FIELD_COUPLED) ag->state_byte = ptrc_encode_1byte_cascade(1U, (((ag->state_byte >> 5U) & 3U) == PTRC_OPTICS_FIELD_COUPLED) ? PTRC_OPTICS_FIELD_COUPLED : PTRC_OPTICS_TRANSLUCENT, 18U);
-        }
-        
-        
-        if (nx > 1920) { ag->impulse = 0U; continue; }
-        if (nx < 1) { nx = 1; ag->vx = 1; }
-        if (ny > 1080) { ny = 1080; ag->vy = -1; collisions++; }
-        else if (ny < 1) { ny = 1; ag->vy = 1; collisions++; }
-        if (nz > 1080) { nz = 1080; ag->vz = -1; collisions++; }
-        else if (nz < 1) { nz = 1; ag->vz = 1; collisions++; }
-
-        if ((ctx->tunnel_geometry_mode == 0U && ptrc_point_in_square_pyramid(nx, ny, nz, w->rot_u, w->rot_v, w->tilt_u, w->tilt_v)) || (ctx->tunnel_geometry_mode == 1U && ptrc_point_in_winglet_airfoil(nx, ny, nz))) {
-            obstacle_hits++;
-            collisions++;
-            uint32_t facet_144 = (a + (ctx->pyramid_angle_idx / 137U) * 6U + phase_24) % PTRC_GFX_FACETS;
-            int32_t aniso_bias = (ctx->sponge[facet_144] >= 0) ? 1 : -1; (void)aniso_bias;
-            uint32_t j_dir = (facet_144 + (uint32_t)ctx->takt_counter) % PTRC_GFX_JUNCTIONS;
-            int32_t jy = (int32_t)PTRC_JUNCTION_DIRS_24[j_dir].dy;
-            int32_t jz = (int32_t)PTRC_JUNCTION_DIRS_24[j_dir].dz;
-
-            ag->vx = (nx <= (PTRC_PYRAMID_CENTER_X + 60)) ? -10 : 1;
-            ag->vy = ptrc_z_sym_no_zero(jy + ((ny >= 0) ? 1 : -1) + aniso_bias, sym_bit);
-            ag->vz = ptrc_z_sym_no_zero(jz + ((nz >= 0) ? 1 : -1) - aniso_bias, sym_bit >> 1U);
-            nx = ptrc_plichta_move((int32_t)ag->x, (int32_t)ag->vx);
-            ny = ptrc_plichta_move((int32_t)ag->y, (int32_t)ag->vy);
-            nz = ptrc_plichta_move((int32_t)ag->z, (int32_t)ag->vz);
-            ag->state_byte = ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, (uint8_t)(24U + (a % 7U)));
-        } else if (ctx->tunnel_geometry_mode == 2U && ptrc_in_sphere_with_cone(nx,ny,nz,640,540,420,215,w->rot_u,w->rot_v,16)) {
+        static const int8_t D12[12][3] = {{1,1,0},{1,-1,0},{-1,1,0},{-1,-1,0},{1,0,1},{1,0,-1},{-1,0,1},{-1,0,-1},{0,1,1},{0,1,-1},{0,-1,1},{0,-1,-1}};
+        if (ctx->tunnel_geometry_mode == 2U && d2 <= (216LL * 216LL) && !in_cone_hole) {
             obstacle_hits++; collisions++;
-            uint32_t facet_144 = (a * 3U + phase_24) % PTRC_GFX_FACETS;
-            int32_t aniso_bias = (ctx->sponge[facet_144] >= 0) ? 1 : -1; (void)aniso_bias;
-            ag->vx = (nx <= 610) ? -2 : 2;
-            ag->vy = (int16_t)((ny > 560) ? 2 : ((ny < 520) ? -2 : (((a & 1U) == 0U) ? 1 : -1)));
-            ag->vz = (int16_t)((nz > 440) ? 2 : ((nz < 400) ? -2 : (((a & 2U) == 0U) ? 1 : -1)));
-            nx = ptrc_plichta_move((int32_t)ag->x, (int32_t)ag->vx);
-            ny = ptrc_plichta_move((int32_t)ag->y, (int32_t)ag->vy);
-            nz = ptrc_plichta_move((int32_t)ag->z, (int32_t)ag->vz);
-            ag->state_byte = ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, (uint8_t)(26U + (a % 5U)));
-        } else if (ctx->tunnel_geometry_mode == 0U && ptrc_point_in_crystal_sphere(nx, ny, nz)) {
-            obstacle_hits++;
-            collisions++;
-            uint32_t facet_144 = (a * 3U + phase_24) % PTRC_GFX_FACETS;
-            int32_t aniso_bias = (ctx->sponge[facet_144] >= 0) ? 1 : -1; (void)aniso_bias;
-            int32_t sdy = ny - PTRC_SPHERE_CENTER_Y;
-            int32_t sdz = nz - PTRC_SPHERE_CENTER_Z; (void)sdy; (void)sdz;
-            ag->vx = (nx <= (PTRC_SPHERE_CENTER_X - 40)) ? -8 : 2;
-            ag->vy = (int16_t)(((ny - PTRC_SPHERE_CENTER_Y) >= 0) ? 3 : -3);
-            ag->vz = (int16_t)(((nz - PTRC_SPHERE_CENTER_Z) >= 0) ? 2 : -2);
-            nx = ptrc_plichta_move((int32_t)ag->x, (int32_t)ag->vx);
-            ny = ptrc_plichta_move((int32_t)ag->y, (int32_t)ag->vy);
-            nz = ptrc_plichta_move((int32_t)ag->z, (int32_t)ag->vz);
-            ag->state_byte = ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, (uint8_t)(25U + (a % 6U)));
+            uint32_t rc = ptrc_isqrt32((uint32_t)d2); if (rc == 0U) { dx = -216; dy = 0; dz = 0; rc = 216U; }
+            nx = 640 + (dx * 216) / (int32_t)rc; ny = 540 + (dy * 216) / (int32_t)rc; nz = 420 + (dz * 216) / (int32_t)rc;
+            int32_t tx = dx + 140, ty = dy, tz = dz, best = -1000000000; uint8_t bd = 1U;
+            for (uint32_t d = 0U; d < 12U; d++) { int32_t sc = tx*D12[d][0] + ty*D12[d][1] + tz*D12[d][2]; if (sc > best) { best = sc; bd = (uint8_t)(d + 1U); } }
+            ag->vx = 3; ag->impulse = (uint8_t)((12U << 4U) | bd);
+            ag->state_byte = (uint8_t)(ptrc_encode_1byte_cascade(1U, PTRC_OPTICS_FIELD_COUPLED, 29U) | 0x80U);
         } else {
-            uint32_t slot = ptrc_fcc_slot_hash(nx, ny, nz);
-            uint8_t occ_imp = local_impulse[slot];
-            uint8_t dens = local_density[slot];
-            uint8_t slot_coh = local_cohesion[slot];
-            if (dens < 250U) local_density[slot] = (uint8_t)(dens + 1U);
-            if (is_cohesive != 0U && slot_coh < 250U) local_cohesion[slot] = (uint8_t)(slot_coh + 1U);
-
-            if (occ_imp == 1U && (((a + (uint32_t)ctx->takt_counter) & 7U) != 0U)) {
-                local_impulse[slot] = ag->impulse;
-                local_vx[slot] = (int8_t)ag->vx;
-                local_vy[slot] = (int8_t)ag->vy;
-                local_vz[slot] = (int8_t)ag->vz;
-                if (ag->vx < 0 && ((phase_24 + a) & 3U) == 0U) ag->vx = 1;
-                
-            } else {
-                collisions++; nx = (int32_t)ag->x; ny = (int32_t)ag->y; nz = (int32_t)ag->z;
-                if (((ag->state_byte >> 5U) & 3U) == PTRC_OPTICS_TRANSLUCENT && (((a + (uint32_t)ctx->takt_counter) & 15U) == 0U)) if (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_FIELD_COUPLED) ag->state_byte = ptrc_encode_1byte_cascade(0U, (((ag->state_byte >> 5U) & 3U) == PTRC_OPTICS_FIELD_COUPLED) ? PTRC_OPTICS_FIELD_COUPLED : PTRC_OPTICS_TRANSLUCENT, (uint8_t)((a % 7U) + 1U));
-                /* Elastischer 3D-Impulsuebertrag (Einfallswinkel = Ausfallswinkel + 144-Facetten-Streuung) */
-                int32_t p_vx = (int32_t)local_vx[slot];
-                int32_t p_vy = (int32_t)local_vy[slot];
-                int32_t p_vz = (int32_t)local_vz[slot];
-                local_vx[slot] = (int8_t)ag->vx;
-                local_vy[slot] = (int8_t)ag->vy;
-                local_vz[slot] = (int8_t)ag->vz;
-
-                if ((is_cohesive != 0U || slot_coh >= 2U) && dens >= 3U) {
-                    ag->vx = (int16_t)((p_vx >= 0) ? 1 : -1);
-                    ag->vy = (int16_t)((p_vy >= 0) ? 1 : -1);
-                    ag->vz = (int16_t)((p_vz >= 0) ? 1 : -1);
-                    uint8_t cur_opt=(uint8_t)((ag->state_byte>>5U)&3U); if(cur_opt==1U) if (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_FIELD_COUPLED) ag->state_byte=ptrc_encode_1byte_cascade(1U,PTRC_OPTICS_TRANSLUCENT,19U);
-                } else {
-                    uint32_t facet_144 = (slot + occ_imp + phase_24) % PTRC_GFX_FACETS;
-                    uint32_t alt_dir = (facet_144 + (uint32_t)ptrc_abs32(ctx->sponge[facet_144])) % PTRC_GFX_JUNCTIONS;
-                    int32_t refl_x = (p_vx != (int32_t)ag->vx) ? p_vx : ((int32_t)ag->vx + (int32_t)PTRC_JUNCTION_DIRS_24[alt_dir].dx);
-                    int32_t refl_y = (p_vy != (int32_t)ag->vy) ? p_vy : ((int32_t)ag->vy + (int32_t)PTRC_JUNCTION_DIRS_24[alt_dir].dy);
-                    int32_t refl_z = (p_vz != (int32_t)ag->vz) ? p_vz : ((int32_t)ag->vz + (int32_t)PTRC_JUNCTION_DIRS_24[alt_dir].dz);
-                    uint8_t c_opt=(uint8_t)((ag->state_byte>>5U)&3U); ag->vx=(int16_t)((c_opt==1U||((phase_24+a)&1U)==0U)?1:((ptrc_z_sym_no_zero(refl_x,sym_bit)>=0)?1:-1));
-                    ag->vy = (int16_t)((ptrc_z_sym_no_zero(refl_y, sym_bit >> 1U) >= 0) ? 1 : -1);
-                    ag->vz = (int16_t)((ptrc_z_sym_no_zero(refl_z, sym_bit >> 2U) >= 0) ? 1 : -1);
-                }
-                if (ag->impulse > occ_imp) local_impulse[slot] = ag->impulse;
+            uint8_t coh = (uint8_t)((ag->impulse >> 4U) & 0x0FU), cd = (uint8_t)(ag->impulse & 0x0FU); if (cd < 1U || cd > 12U) cd = 1U;
+            const uint8_t *f = g_prev_impulse; uint8_t *fn = ctx->cell_impulse; uint32_t s0 = ptrc_fcc_slot_hash(nx, ny, nz); int32_t rx = 0, ry = 0, rz = 0;
+            for (uint32_t d = 0U; d < 12U; d++) {
+                int32_t qx = nx + D12[d][0], qy = ny + D12[d][1], qz = nz + D12[d][2];
+                if (qx >= 1 && qx <= 1920 && qy >= 1 && qy <= 1080 && qz >= 1 && qz <= 1080) { uint32_t qs = ptrc_fcc_slot_hash(qx, qy, qz); uint8_t pot = f[qs]; int32_t net = (pot == 0U) ? 0 : (((int32_t)pot >> 2) + 4); rx -= D12[d][0]*net; ry -= D12[d][1]*net; rz -= D12[d][2]*net; if (pot > 32U && pot < 128U && coh < 12U && ((a + d) & 7U) == 0U) coh++; if (fn[qs] < 120U) fn[qs] = (uint8_t)(fn[qs] + 3U); }
             }
+            collisions++; (void)local_impulse; (void)local_vy; (void)local_vz;
+            int32_t tvx = 3 + (rx >> 7); ag->vx = (int16_t)((tvx < 1) ? 1 : ((tvx > 6) ? 6 : tvx));
+            if (ny >= 1079) ry -= 300; else if (ny <= 2) ry += 300;
+            if (nz >= 1079) rz -= 300; else if (nz <= 2) rz += 300;
+            uint8_t bd = cd; if (ax <= 180) { rx += 320; ag->vx = 4; } if (ax <= 16) { bd = (uint8_t)(1U + ((a + (uint32_t)ctx->takt_counter) & 3U)); }
+            if (ax > 4 && (rx > 96 || rx < -96 || ry > 64 || ry < -64 || rz > 64 || rz < -64)) { int32_t best = -1000000000; uint32_t d0 = (a + (uint32_t)ctx->takt_counter) % 12U; for (uint32_t k = 0U; k < 12U; k++) { uint32_t d = (d0 + k) % 12U; int32_t sc = rx*D12[d][0] + ry*D12[d][1] + rz*D12[d][2]; if (sc > best) { best = sc; bd = (uint8_t)(d + 1U); } } }
+            if (fn[s0] < 180U) fn[s0] += 48U;
+            ag->impulse = (uint8_t)((coh << 4U) | bd);
+            if (((ag->state_byte >> 5U) & 3U) != PTRC_OPTICS_FIELD_COUPLED) ag->state_byte = (uint8_t)(ptrc_encode_1byte_cascade(0U, PTRC_OPTICS_TRANSLUCENT, (uint8_t)((a % 7U) + 1U)) & 0x7FU);
         }
-
-        if (nx > 1920) { ag->impulse = 0U; continue; }
-        if (nx < 1) { nx = 1; ag->vx = 1; }
-        if (ny > 1080) { ny = 1080; ag->vy = -1; collisions++; }
-        else if (ny < 1) { ny = 1; ag->vy = 1; collisions++; }
-        if (nz > 1080) { nz = 1080; ag->vz = -1; collisions++; }
-        else if (nz < 1) { nz = 1; ag->vz = 1; collisions++; }
-        if (ag->vx == 0) ag->vx = 1;
-        ag->vy = (ag->vy >= 0) ? 1 : -1;
-        ag->vz = (ag->vz >= 0) ? 1 : -1;
-        /* Zero-Overhead (-1)-Raum-Spiegelung direkt im CPU-Register beim Speichern */
-        int32_t neg_x = -nx, neg_y = -ny, neg_z = -nz;
-        uint32_t mirror_ok = (uint32_t)(((nx + neg_x) | (ny + neg_y) | (nz + neg_z)) == 0 && nx >= 1 && ny >= 1 && nz >= 1);
-        if (!mirror_ok) collisions++;
         ag->x = (int16_t)nx;
         ag->y = (int16_t)ny;
         ag->z = (int16_t)nz;
     }
-
     w->collisions_out = collisions;
     w->obstacle_hits_out = obstacle_hits;
     w->bound_out = bound_cnt;
@@ -584,30 +390,29 @@ static void ptrc_advance_takt_metadata(
     uint32_t obstacle_hits,
     uint32_t bound_clusters
 ) {
-    ctx->deflection_count += collisions;
+    ctx->deflection_count += collisions; for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s++) ctx->cell_impulse[s] = (uint8_t)((ctx->cell_impulse[s] * 3U) >> 2U);
     ctx->bound_clusters = bound_clusters;
     ctx->active_load = (collisions >> 4U) + (obstacle_hits >> 2U) + (bound_clusters >> 8U) + 600U;
     ctx->assigned_engines = ptrc_compute_required_engines(ctx->active_load, bound_clusters);
     (void)ptrc_gfx_evaluate_observer_sync(ctx);
 
     {
-        const uint32_t batch = 48U;
+        const uint32_t batch = 500U;
         uint32_t spawned = 0U;
         uint64_t seed_t = ptrc_u64_no_zero(ctx->takt_counter * 11400714819323198485ULL + 1442695040888963407ULL);
         uint32_t scan = (uint32_t)((seed_t >> 17U) % PTRC_WIND_AGENTS);
         for (uint32_t k = 0U; k < PTRC_WIND_AGENTS && spawned < batch; k++) {
-            uint32_t idx = (scan + k * 131U) % PTRC_WIND_AGENTS;
+            uint32_t idx = (scan + k * 131U) % 161538U;
             if (ctx->agents[idx].impulse == 0U) {
                 uint64_t r1 = ptrc_u64_no_zero(seed_t ^ ((uint64_t)(idx + 1U) * 14029467366897019727ULL));
                 uint64_t r2 = ptrc_u64_no_zero(r1 * 1609587929392839161ULL + 2691343689449507681ULL);
-                uint32_t ny_s = 1U + (uint32_t)((r1 >> 20U) % 1080ULL);
-                uint32_t nz_s = 1U + (uint32_t)((r2 >> 20U) % 1080ULL);
-                uint32_t nx_s = 1U;
+                uint32_t nx_s = 1U + (uint32_t)((r1 >> 8U) & 15U), ny_s = 1U + (uint32_t)((r1 >> 20U) % 1080ULL), nz_s = 1U + (uint32_t)((r2 >> 20U) % 1080ULL);
                 if (((nx_s + ny_s + nz_s) & 1U) != 0U) ny_s = (ny_s < 1080U) ? (ny_s + 1U) : (ny_s - 1U);
-                ctx->agents[idx] = (ptrc_wind_agent_t){(int16_t)nx_s, (int16_t)ny_s, (int16_t)nz_s, 1, 1, (int16_t)(((idx >> 1U) & 1U) ? -1 : 1), ptrc_encode_1byte_cascade(0U, PTRC_OPTICS_TRANSLUCENT, (uint8_t)((idx % 7U) + 1U)), (uint8_t)(64U + (idx % 160U))};
-                spawned++;
+                if (ctx->cell_impulse[ptrc_fcc_slot_hash((int32_t)nx_s, (int32_t)ny_s, (int32_t)nz_s)] < 250U) {
+                    ctx->agents[idx] = (ptrc_wind_agent_t){(int16_t)nx_s, (int16_t)ny_s, (int16_t)nz_s, 1, 1, 1, ptrc_encode_1byte_cascade(0U, PTRC_OPTICS_TRANSLUCENT, (uint8_t)((idx % 7U) + 1U)), (uint8_t)(1U + (idx % 6U))};
+                    spawned++;
+                }
             }
-        }
     }
     ctx->takt_counter++;
     if (ctx->observer_sub_takt >= PTRC_GFX_TAKT_137) {
@@ -616,10 +421,11 @@ static void ptrc_advance_takt_metadata(
     } else {
         ctx->observer_sub_takt++;
     }
+    }
 }
 
 static void ptrc_prepare_takt_fields(ptrc_gfx_ctx_t *ctx, int32_t *rot_u, int32_t *rot_v, int32_t *tilt_u, int32_t *tilt_v, uint32_t *p_ring) {
-    if(ctx->takt_counter<=2U){ uint32_t t360=(ctx->takt_counter*2U)&1023U,q=t360>>8U,s256=t360&255U; int64_t t2=(int64_t)s256*s256,dn=65536LL+t2; int32_t c0=(int32_t)((1024LL*(65536LL-t2))/dn),s0=(int32_t)((524288LL*s256)/dn); int32_t su=(q==0U)?c0:((q==1U)?-s0:((q==2U)?-c0:s0)),sv=(q==0U)?s0:((q==1U)?c0:((q==2U)?-s0:-c0)); (void)su; (void)sv; for(uint32_t i=0U;i<PTRC_WIND_AGENTS;++i){ptrc_wind_agent_t *ag=&ctx->agents[i]; if(!ag->impulse)continue; int in_b=0; if(ctx->tunnel_geometry_mode==0U)in_b=ptrc_in_sphere_with_cone(ag->x,ag->y,ag->z,PTRC_SPHERE_CENTER_X,PTRC_SPHERE_CENTER_Y,PTRC_SPHERE_CENTER_Z,165,1024,0,12); else if(ctx->tunnel_geometry_mode==2U){int64_t dx=(int64_t)ag->x-640LL,dy=(int64_t)ag->y-540LL,dz=(int64_t)ag->z-420LL;if(dx*dx+dy*dy+dz*dz<=245LL*245LL)in_b=1;} if(in_b){uint64_t r_e=ptrc_u64_no_zero(((uint64_t)(i+1U)*11400714819323198485ULL)^ctx->takt_counter);ag->x=(int16_t)(1+(int32_t)((r_e>>8U)%40ULL));ag->y=(int16_t)(1+(int32_t)((r_e>>20U)%1080ULL));ag->z=(int16_t)(1+(int32_t)((r_e>>32U)%1080ULL));ag->vx=1;ag->vy=1;ag->vz=1;ag->state_byte=ptrc_encode_1byte_cascade(1U,PTRC_OPTICS_TRANSLUCENT,4U);}}} uint32_t phase_idx = (ctx->clock_phase_24 - 1U) % PTRC_GFX_JUNCTIONS;
+    uint32_t phase_idx = (ctx->clock_phase_24 - 1U) % PTRC_GFX_JUNCTIONS;
     *p_ring = ctx->prime_rings[phase_idx & 15U];
 
     for (uint32_t j = 0U; j < PTRC_GFX_JUNCTIONS; j++) {
@@ -640,13 +446,14 @@ static void ptrc_prepare_takt_fields(ptrc_gfx_ctx_t *ctx, int32_t *rot_u, int32_
     ptrc_get_pyramid_dual_axes(ctx->pyramid_angle_idx, rot_u, rot_v, tilt_u, tilt_v);
 
     for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s++) {
+        g_prev_impulse[s] = ctx->cell_impulse[s];
         ctx->cell_impulse[s] = 1U;
         ctx->cell_density[s] = 1U;
         ctx->cell_cohesion[s] = 1U;
     }
 }
 
-static uint16_t g_press_grid[32][18][16];
+static uint16_t __attribute__((unused)) g_press_grid[32][18][16];
 static void ptrc_build_pressure_grid(const ptrc_gfx_ctx_t *ctx){
     memset(g_press_grid,0,sizeof(g_press_grid));uint32_t n=PTRC_WIND_AGENTS;for(uint32_t a=0U;a<n;a++){int32_t x=ctx->agents[a].x,y=ctx->agents[a].y,z=ctx->agents[a].z;int32_t ix=(x<-1750)?-1:((x+1750)*24)/3500,iy=(y<-540)?-1:((y+540)*14)/1080,iz=(z<-240)?-1:((z+240)*12)/480;if(ix>=0&&ix<32&&iy>=0&&iy<18&&iz>=0&&iz<16&&g_press_grid[ix][iy][iz]<250U)g_press_grid[ix][iy][iz]++;}}
 int ptrc_gfx_step_takt(ptrc_gfx_ctx_t *ctx) {
@@ -716,7 +523,7 @@ int ptrc_gfx_step_takt_adaptive(ptrc_gfx_ctx_t *ctx) {
 int ptrc_gfx_evaluate_observer_sync(ptrc_gfx_ctx_t *ctx) {
     if (!ctx) return PTRC_GFX_ERR;
 
-    if (ctx->active_load >= 2600U) {
+    if (ctx->active_load >= 60000U) {
         ctx->render_interval_takts = 0U;
         ctx->render_status = PTRC_RENDER_STALL;
         return PTRC_RENDER_STALL;
@@ -754,10 +561,9 @@ static void ptrc_transpose_wavelength_to_rgb(
         bb = 215U + (wl & 15U);
         if (depth_shade < 225) depth_shade = 225;
     } else if (opt == PTRC_OPTICS_CRYSTALLINE) {
-        br = 255U;
-        bg = 30U + (wl & 15U);
-        bb = 215U + (wl & 15U);
-        if (depth_shade < 225) depth_shade = 225;
+        br = 95U;
+        bg = 195U;
+        bb = 255U;
     } else {
         br = 72U;
         bg = 168U;
@@ -1037,9 +843,9 @@ for (int32_t py = py0; py < py1; py++) {
             int32_t z_depth = cz + nz_hit; size_t idx = row_off + (size_t)px;
             if (z_depth >= (int32_t)z_buf[idx]) continue;
             z_buf[idx] = (int16_t)z_depth;
-            int32_t light = in_cone ? (135 - cone_depth + ((nz_hit * 45) / r)) : (195 + ((nz_hit * 120) / r) + (is_rim ? 28 : 0));
+            int32_t light = in_cone ? (85 - (cone_depth >> 1) + ((nz_hit * 25) / r)) : (125 + ((nz_hit * 75) / r) + (is_rim ? 24 : 0));
             if (!in_cone && rem < 1600) light = (light * (32 + (rem >> 5))) >> 6;
-            light = (light < 22) ? 22 : ((light > 250) ? 250 : light);
+            light = (light < 18) ? 18 : ((light > 155) ? 155 : light);
             uint8_t cr = (uint8_t)((light * (in_cone ? 195 : 226)) >> 8), cg = (uint8_t)((light * (in_cone ? 220 : 236)) >> 8), cb = (uint8_t)light;
             size_t p3 = idx * 3U; rgb_out[p3] = cr ? cr : 1U; rgb_out[p3 + 1U] = cg ? cg : 1U; rgb_out[p3 + 2U] = cb ? cb : 1U;
         }
@@ -1175,12 +981,12 @@ static inline void ptrc_eq_circle_1024(int32_t a1024, int32_t *cu, int32_t *sv) 
     *sv = s0 + (((s1 - s0) * (int32_t)rem) >> 2);
 }
 static void ptrc_render_gkw369_orbit_and_fan(uint8_t *rgb_out, int16_t *z_buf, uint32_t width, uint32_t height, uint64_t takt, int32_t cx_sph) {
-    const int32_t r_band = 248;
+    const int32_t r_band = 345;
     const uint8_t *seq1 = (const uint8_t[]){0, 1, 2, 3, 4, 5}, *seq2 = (const uint8_t[]){6, 7, 4};
     int32_t base1024 = (int32_t)((1792ULL - (takt & 1023ULL)) & 1023ULL);
     for (int32_t pass = 0; pass < 2; pass++) {
         int32_t len = (pass == 0) ? 6 : 3, off = (pass == 0) ? 0 : 512;
-        uint8_t cr = (pass == 0) ? 20U : 255U, cg = (pass == 0) ? 90U : 195U, cb = (pass == 0) ? 235U : 25U;
+        uint8_t cr = 255U, cg = 195U, cb = 25U;
         for (int32_t i = 0; i < len; i++) {
             uint8_t g_id = (pass == 0) ? seq1[i] : seq2[i];
             for (int32_t col = 0; col < 5; col++) {
@@ -1259,3 +1065,5 @@ void ptrc_gfx_wipe(ptrc_gfx_ctx_t *ctx) {
         p[i] = 0xFFU;
     }
 }
+
+

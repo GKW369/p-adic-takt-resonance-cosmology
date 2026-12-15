@@ -28,7 +28,8 @@ find_package(Threads REQUIRED)
 
 add_library(ptrc_game_collision_shared SHARED
     ptrc_game_collision.c
-    ../graphics/ptrc_light_universe.c
+    ptrc_gpu_gl.c
+    ptrc_light_universe.c
 )
 
 set_target_properties(ptrc_game_collision_shared PROPERTIES
@@ -49,3 +50,7 @@ target_link_libraries(ptrc_game_collision_shared PRIVATE
     Threads::Threads
     ${CMAKE_DL_LIBS}
 )
+
+if(UNIX)
+    target_link_libraries(ptrc_game_collision PRIVATE dl)
+endif()

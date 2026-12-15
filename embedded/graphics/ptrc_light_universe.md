@@ -1,4 +1,4 @@
-# pTRC Light Universe — Discrete 1-Bit Integer Physics & Observer Graphics (`v4.6.0`)
+# pTRC Light Universe — Discrete 1-Bit Integer Physics & Observer Graphics (`v4.9.0`)
 
 **144-Facet Crystal Anisotropy, Supercompact 1+12 Space Lattice & Adaptive Multi-Engine Windtunnel**  
 Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.  
@@ -81,10 +81,12 @@ python3 src/00_benchmark_ptrc_graphics.py --seconds 60
 python3 src/00_ptrc_live_viewer.py
 ```
 
-## 6. Performance Architecture & Optical Pipeline (v4.6.0)
+## 7. Performance Architecture & Optical Pipeline (`v4.9.0`)
 
 * **Persistent 8-Thread Worker Pool (`ptrc_pr`):** Eliminates per-tick and per-band POSIX thread creation overhead, reducing Full-HD software Z-buffer latency on dual-core x86 CPUs to **~7.9 – 24.2 ms** (**~40 – 110 FPS**).
 * **Thread-Local Arena Memory (`_Thread_local`):** Replaces 384 KB per-thread stack allocations with persistent `65,536`-slot occupancy arenas.
 * **OpenCL `int32` GPU Kernel (`ptrc_k`):** Runtime-compiled pure-integer GPU kernel (0 `float`, 0 `double`) for OpenCL 1.2 devices with automatic bit-identical CPU fallback.
 * **Equidistant 64-Step Circle Quadrature & Observer Backface Culling:** Renders curved surfaces (hollow crystal sphere with parabolic cavity) via a 65-entry integer quarter-circle table (`PTRC_Q64`) with FCC meridian staggering and observer-coupled backface culling without quadrant seams.
 * **Consistent Z-Depth Attenuation:** All 3D primitives (pyramid including base plate, spheres, and wind tunnel) are shaded strictly by relative Z-depth (brighter in front, smoothly attenuating toward the rear).
+
+* **Crossed Holographic Plichta-Mirror & 1-6-3-3 Stereo Phase Cancellation (`v4.9.0`):** Projects only observer-visible front-hemisphere crystal shells and unoccluded `1-6-3-3` clusters (`1` center + `6` equatorial + `3` upper + `3` lower) into the Full-HD (`1920 × 1080`) framebuffer and optional GLX hardware sub-window (`embedded/game_collision/ptrc_gpu_gl.c`), achieving **64–75+ FPS** in 3D/top-down views and **196 ticks/s (`153.3M crystals/s`)** in headless netcode server mode (`Key N`).

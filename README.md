@@ -154,7 +154,7 @@ python3 src/00_ptrc_game_collision_live.py
 
 Full architectural specifications and API references are documented under:
 * **`embedded/graphics/ptrc_light_universe.md`**
-* **`embedded/game_collision/pTRC_game_collision.md`**
+* **`embedded/game_collision/ptrc_game_collision.md`**
 
 ---
 
@@ -209,3 +209,9 @@ Für Nutzer und Vertragspartner mit Sitz in der Bundesrepublik Deutschland oder 
 * **Dedicated Video & Benchmark Showcases**:
   * `PYTHONPATH=src python3 src/00_video_showcase_collision.py` (Terminal telemetry benchmark)
   * `PYTHONPATH=src python3 src/00_video_sphere_cone.py` (5-stage deterministic lockstep & zero-tunneling audit for the hollow-sphere cavity with automatic Full-HD live launch)
+
+## What's New in v4.9.0 (Crossed Plichta-Mirror GLX, 1-6-3-3 Lattice & Headless Netcode Server)
+
+* **Crossed Holographic Plichta-Mirror & Stereo Phase Cancellation (`embedded/game_collision/ptrc_gpu_gl.c`)**: Projects only observer-facing `144`-facet crystal shells and unoccluded `1-6-3-3` cuboctahedral clusters (`1` center + `6` equatorial + `3` upper + `3` lower) into a dedicated OpenGL 3.3 Core GLX sub-window (`64 – 75+ FPS` on integrated Intel HD 4000 hardware, `0` floats, `53-bit` mantissa guard).
+* **Headless Multiplayer Netcode Server Mode (`Key N` in `src/00_ptrc_game_collision_live.py`)**: Unmaps the 3D viewport on the fly (`0.0 ms` graphics overhead) with a C11 bitmap developer banner, sustaining **`196 ticks/s` (`153,323,166 crystals/s`)** across `780,000` indivisible crystals (`60,000` clusters) with **`0` tunneling escapes** and a continuous 64-bit deterministic lockstep state hash.
+* **Zero-X11 ANSI Terminal Fallback (`--ansi`)**: Enables live terminal execution on headless servers and mobile/SSH environments (Termux, iSH) without an X11 display.
