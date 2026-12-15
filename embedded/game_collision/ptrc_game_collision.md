@@ -85,3 +85,5 @@ PYTHONPATH=src python3 src/00_ptrc_game_collision_live.py --ansi
   * **Headless Server Mode (`Key N`):** `0.0 ms` graphics overhead | **`196 ticks/s` (`153,323,166 crystals/s`)**
   * **Tunneling Escapes:** `0` across `25,000,000+` cumulative field interactions
   * **Determinism:** `[LOCKSTEP-OK]` (64-bit deterministic state hash + 53-bit mantissa guard verified every tick)
+
+* **Legacy Hardware Baseline & Modern CPU Scaling:** All `v4.9.0` benchmarks (`196 ticks/s` / `153.3M crystals/s` headless, `64–75+ FPS` GLX) were developed and recorded on a 2013 **Acer Aspire E1-570** living-room laptop (dual-core / 4 threads, Intel HD 4000, no discrete GPU). Scaling this zero-float C11 core to modern 16–64+ core workstation/server CPUs projects into **multi-billion crystal evaluations/s**.
