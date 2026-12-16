@@ -1,4 +1,5 @@
-/* ==============================================================================
+/*
+* ==============================================================================
  * pTRC Framework - Discrete 1-Bit Integer Physics & Cryptographic Engine v4.0
  * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
  *
