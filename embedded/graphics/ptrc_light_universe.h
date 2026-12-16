@@ -1,4 +1,5 @@
-/* ==============================================================================
+/* 
+* ==============================================================================
  * pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
  * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
  *
