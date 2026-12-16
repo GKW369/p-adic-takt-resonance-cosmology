@@ -2577,7 +2577,7 @@ def audit_keystream_uniformity(sample_len: int = 16384) -> Tuple[int, int, int]:
     key, nonce = ptrc_primorial_keygen(999137, b"PTRC_UNIFORMITY_AUDIT_V45")
     ctx = PtrcCrystalContext(key, nonce)
 
-    counts = * 256
+    counts = [0] * 256
     zero_internal_states = 0
     for _ in range(sample_len):
         st = ctx.next_keystream_state()
