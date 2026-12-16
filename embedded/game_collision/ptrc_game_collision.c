@@ -1,3 +1,4 @@
+/*
 * ==============================================================================
  * pTRC Framework - Discrete 1-Bit Integer Physics & AI Inference Engine
  * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
