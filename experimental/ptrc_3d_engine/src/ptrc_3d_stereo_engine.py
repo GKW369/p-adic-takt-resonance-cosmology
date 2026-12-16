@@ -1,6 +1,6 @@
 # ==============================================================================
 # pTRC Framework - Discrete 1-Bit Integer Physics Engine
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,6 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
+
 r"""
 pTRC Framework - Core Simulation Module: 1080p Stereoscopic Retina Engine
 Operational Domain: 3D Whole-Number Projections (\mathbb{Z}) using discrete matrices.

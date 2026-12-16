@@ -1,6 +1,6 @@
 # ==============================================================================
-# pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,6 +16,8 @@
 # along with this program (see the LICENSE file in the root directory).
 # If not, see <https://gnu.org>.
 # ==============================================================================
+
+# -*- coding: utf-8 -*-
 
 from __future__ import annotations
 
@@ -53,8 +55,8 @@ PTRC_SPHERE_CENTER_Y = -170
 PTRC_SPHERE_CENTER_Z = 5
 PTRC_SPHERE_RADIUS = 230
 
-PTRC_WIND_AGENTS = 240000
-PTRC_OCCUPANCY_SLOTS = 65536
+PTRC_WIND_AGENTS = 60000
+PTRC_OCCUPANCY_SLOTS = 32768
 
 PTRC_GFX_OK = 1
 PTRC_GFX_ERR = -1

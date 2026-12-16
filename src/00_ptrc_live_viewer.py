@@ -1,6 +1,6 @@
 # ==============================================================================
-# pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,6 +16,8 @@
 # along with this program (see the LICENSE file in the root directory).
 # If not, see <https://gnu.org>.
 # ==============================================================================
+
+# -*- coding: utf-8 -*-
 
 """
 Full-HD (1920x1080) Echtzeit-Live-Viewer fuer den pTRC 3D-Windkanal v4.6.0

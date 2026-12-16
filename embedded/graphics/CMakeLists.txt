@@ -1,6 +1,6 @@
 # ==============================================================================
 # pTRC Framework - Discrete 1-Bit Integer Physics Engine
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,7 +16,6 @@
 # along with this program (see the LICENSE file in the root directory).
 # If not, see <https://gnu.org>.
 # ==============================================================================
-
 
 cmake_minimum_required(VERSION 3.16)
 project(ptrc_light_universe VERSION 4.6.0 LANGUAGES C)

@@ -1,6 +1,6 @@
 # ==============================================================================
-# pTRC Framework - Discrete 1-Bit Integer Physics & AI Inference Engine
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,6 +16,8 @@
 # along with this program (see the LICENSE file in the root directory).
 # If not, see <https://gnu.org>.
 # ==============================================================================
+
+# -*- coding: utf-8 -*-
 
 """
 Bit-Parity, Z \\ {0} Invariant, Prime-Ring Resonance & 137-Takt Audit for AI v2.0.

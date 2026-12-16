@@ -1,22 +1,21 @@
-/*
-* ==============================================================================
- * pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
- * Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program (see the LICENSE file in the root directory).
- * If not, see <https://gnu.org>.
- * ============================================================================== */
+// ==============================================================================
+// pTRC Framework - Discrete 1-Bit Integer Physics Engine
+// Copyright (c) 2026 Kurt Guido Wirminghaus
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program (see the LICENSE file in the root directory).
+// If not, see <https://gnu.org>.
+// ==============================================================================
 
 #define _GNU_SOURCE
 #include "ptrc_light_universe.h"
@@ -210,6 +209,7 @@ static inline int ptrc_point_in_crystal_sphere(int32_t px, int32_t py, int32_t p
 static uint8_t g_prev_impulse[PTRC_OCCUPANCY_SLOTS];
 int ptrc_gfx_init(ptrc_gfx_ctx_t *ctx, uint64_t seed) {
     if (!ctx) return PTRC_GFX_ERR;
+    memset(ctx, 0, sizeof(*ctx));
 
     uint64_t rng = ptrc_u64_no_zero(seed ^ 614889782588491410ULL);
 
@@ -226,7 +226,7 @@ int ptrc_gfx_init(ptrc_gfx_ctx_t *ctx, uint64_t seed) {
     for (uint32_t s = 0U; s < PTRC_OCCUPANCY_SLOTS; s += 2U) { uint8_t a0 = ctx->cell_impulse[s], b0 = ctx->cell_impulse[s + 1U]; if (a0 > b0) { uint8_t d = (uint8_t)((a0 - b0) >> 2U); ctx->cell_impulse[s] = (uint8_t)(a0 - d); ctx->cell_impulse[s + 1U] = (uint8_t)(b0 + d); } else if (b0 > a0) { uint8_t d = (uint8_t)((b0 - a0) >> 2U); ctx->cell_impulse[s + 1U] = (uint8_t)(b0 - d); ctx->cell_impulse[s] = (uint8_t)(a0 + d); } }
     memcpy(g_prev_impulse, ctx->cell_impulse, PTRC_OCCUPANCY_SLOTS);
 
-    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a++) { if (a >= 161538U) { ctx->agents[a].impulse = 0U; continue; }
+    for (uint32_t a = 0U; a < PTRC_WIND_AGENTS; a++) { 
         uint64_t rx_u = ptrc_u64_no_zero((rng ^ ((uint64_t)a * 11400714819323198485ULL)) * 2862933555777941757ULL + 3037000493ULL);
         uint64_t ry_u = ptrc_u64_no_zero((rx_u ^ ((uint64_t)a * 3202034522624059733ULL)) * 3935559000370003845ULL + 2691343689449507681ULL);
         uint64_t rz_u = ptrc_u64_no_zero((ry_u ^ ((uint64_t)a * 6364136223846793005ULL)) * 1442695040888963407ULL + 1013904223ULL);
@@ -402,7 +402,7 @@ static void ptrc_advance_takt_metadata(
         uint64_t seed_t = ptrc_u64_no_zero(ctx->takt_counter * 11400714819323198485ULL + 1442695040888963407ULL);
         uint32_t scan = (uint32_t)((seed_t >> 17U) % PTRC_WIND_AGENTS);
         for (uint32_t k = 0U; k < PTRC_WIND_AGENTS && spawned < batch; k++) {
-            uint32_t idx = (scan + k * 131U) % 161538U;
+            uint32_t idx = (scan + k * 131U) % PTRC_WIND_AGENTS;
             if (ctx->agents[idx].impulse == 0U) {
                 uint64_t r1 = ptrc_u64_no_zero(seed_t ^ ((uint64_t)(idx + 1U) * 14029467366897019727ULL));
                 uint64_t r2 = ptrc_u64_no_zero(r1 * 1609587929392839161ULL + 2691343689449507681ULL);

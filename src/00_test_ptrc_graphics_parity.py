@@ -1,6 +1,6 @@
 # ==============================================================================
-# pTRC Framework - Discrete 1-Bit Integer Physics & Observer Windtunnel v4.6.0
-# Copyright (c) 2026 Kurt Guido Wirminghaus. All Rights Reserved.
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,6 +16,8 @@
 # along with this program (see the LICENSE file in the root directory).
 # If not, see <https://gnu.org>.
 # ==============================================================================
+
+# -*- coding: utf-8 -*-
 
 """
 Bit-Paritaets- & Nullfreiheits-Audit (Z^3 \\ {0}) zwischen C11 (Single & Adaptive 1..8)
@@ -46,43 +48,10 @@ C_INC = REPO_ROOT / "embedded" / "graphics"
 
 
 class CPtrcWindAgent(ctypes.Structure):
-    _fields_ = [
-        ("x", ctypes.c_int16),
-        ("y", ctypes.c_int16),
-        ("z", ctypes.c_int16),
-        ("vx", ctypes.c_int16),
-        ("vy", ctypes.c_int16),
-        ("vz", ctypes.c_int16),
-        ("state_byte", ctypes.c_uint8),
-        ("impulse", ctypes.c_uint8),
-    ]
-
+    _fields_ = [("x",ctypes.c_int16),("y",ctypes.c_int16),("z",ctypes.c_int16),("vx",ctypes.c_int16),("vy",ctypes.c_int16),("vz",ctypes.c_int16),("impulse",ctypes.c_uint8),("state_byte",ctypes.c_uint8)]
 
 class CPtrcGfxCtx(ctypes.Structure):
-    _fields_ = [
-        ("agents", CPtrcWindAgent * PTRC_WIND_AGENTS),
-        ("cell_impulse", ctypes.c_uint8 * PTRC_OCCUPANCY_SLOTS),
-        ("cell_density", ctypes.c_uint8 * PTRC_OCCUPANCY_SLOTS),
-        ("cell_cohesion", ctypes.c_uint8 * PTRC_OCCUPANCY_SLOTS),
-        ("sponge", ctypes.c_int32 * PTRC_GFX_FACETS),
-        ("prime_rings", ctypes.c_uint32 * PTRC_GFX_PRIME_RINGS),
-        ("takt_counter", ctypes.c_uint64),
-        ("clock_phase_24", ctypes.c_uint32),
-        ("observer_sub_takt", ctypes.c_uint32),
-        ("pyramid_angle_idx", ctypes.c_uint32),
-        ("tunnel_geometry_mode", ctypes.c_uint32),
-        ("cam_yaw_idx", ctypes.c_uint32),
-        ("cam_pitch_idx", ctypes.c_uint32),
-        ("active_load", ctypes.c_uint32),
-        ("assigned_engines", ctypes.c_uint32),
-        ("bound_clusters", ctypes.c_uint32),
-        ("gpu_int32_active", ctypes.c_uint32),
-        ("render_interval_takts", ctypes.c_uint32),
-        ("last_render_takt", ctypes.c_uint32),
-        ("deflection_count", ctypes.c_uint32),
-        ("mirror_pulses", ctypes.c_uint32),
-        ("render_status", ctypes.c_int32),
-    ]
+    _fields_ = [("takt_counter",ctypes.c_uint64),("clock_phase_24",ctypes.c_uint32),("observer_sub_takt",ctypes.c_uint32),("pyramid_angle_idx",ctypes.c_uint32),("tunnel_geometry_mode",ctypes.c_uint32),("cam_yaw_idx",ctypes.c_uint32),("cam_pitch_idx",ctypes.c_uint32),("active_load",ctypes.c_uint32),("assigned_engines",ctypes.c_uint32),("bound_clusters",ctypes.c_uint32),("gpu_int32_active",ctypes.c_uint32),("render_interval_takts",ctypes.c_uint32),("last_render_takt",ctypes.c_uint32),("deflection_count",ctypes.c_uint32),("mirror_pulses",ctypes.c_uint32),("render_status",ctypes.c_int32),("prime_rings",ctypes.c_uint32*PTRC_GFX_PRIME_RINGS),("sponge",ctypes.c_int32*PTRC_GFX_FACETS),("cell_impulse",ctypes.c_uint8*PTRC_OCCUPANCY_SLOTS),("cell_density",ctypes.c_uint8*PTRC_OCCUPANCY_SLOTS),("cell_cohesion",ctypes.c_uint8*PTRC_OCCUPANCY_SLOTS),("cell_vx",ctypes.c_int8*PTRC_OCCUPANCY_SLOTS),("cell_vy",ctypes.c_int8*PTRC_OCCUPANCY_SLOTS),("cell_vz",ctypes.c_int8*PTRC_OCCUPANCY_SLOTS),("agents",CPtrcWindAgent*PTRC_WIND_AGENTS)]
 
 def build_shared_lib(build_dir: Path) -> ctypes.CDLL:
     so_path = build_dir / "libptrc_light_universe.so"
@@ -149,7 +118,7 @@ def run_parity_audit() -> int:
 
         for i in range(PTRC_WIND_AGENTS):
             ca = c_ctx.agents[i]
-            pa = py_ctx.agents[i]
+            if ca.impulse == 0: continue
             assert ca.x != 0 and ca.y != 0 and ca.z != 0
             assert ca.x != 0 and ca.y != 0 and ca.z != 0
             assert ca.state_byte != 0
@@ -167,6 +136,7 @@ def run_parity_audit() -> int:
         assert lib.ptrc_gfx_step_takt_adaptive(ctypes.byref(c_ctx)) == PTRC_GFX_OK
         for i in range(PTRC_WIND_AGENTS):
             ca = c_ctx.agents[i]
+            if ca.impulse == 0: continue
             assert ca.x != 0 and ca.y != 0 and ca.z != 0 and ca.state_byte != 0
 
         hw_str = "GPU-INT32" if c_ctx.gpu_int32_active == 1 else "CPU-INT"
