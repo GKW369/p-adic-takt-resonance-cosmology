@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Macroscopic Angular Isotropy Sieve
 Operational Domain: Pure Integer Symmetry Vector Inversions (\mathbb{Z}) acting via Ih group.
 Ensures directional balance across multi-axis grids without float math or pi.

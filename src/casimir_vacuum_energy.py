@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Casimir Vacuum Energy Densities
 Operational Domain: Discrete Sieve Boundary Conditions (\mathbb{Z}) acting via boundary limits.
 Calculates zero-point lattice energy distribution without float division or pi.

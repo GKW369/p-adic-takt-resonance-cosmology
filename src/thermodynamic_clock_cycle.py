@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Thermodynamic Lattice Clock Cycle
 Operational Domain: Discrete Entropy State Permutations (\mathbb{Z}) inside the 210-ring.
 Models information-theoretic state dissipation limits drift-free without float integrals.

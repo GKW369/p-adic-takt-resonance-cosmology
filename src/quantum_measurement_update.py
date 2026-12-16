@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Deterministic Quantum Measurement Update
 Operational Domain: Discrete State Collapse Mechanics (\mathbb{Z}) inside the 24-clock.
 Processes non-probabilistic node measurement steps without floating-point wave functions.

@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Alpha Emitter Sieve Dynamics
 Operational Domain: Pure Integer State Decay Modeling (\mathbb{Z}) within primorial rings.
 Tracks discrete nuclear geometry transformations without continuous probabilities or float drift.

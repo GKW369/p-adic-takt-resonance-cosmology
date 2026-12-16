@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Black Hole Information Preservation
 Operational Domain: Discrete Microstate Accounting (\mathbb{Z}) within boundary layers.
 Validates zero-loss cell bit tracking without continuous entropy formulas or float lag.

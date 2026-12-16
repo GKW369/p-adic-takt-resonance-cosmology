@@ -19,7 +19,7 @@
 
 # -*- coding: utf-8 -*-
 
-"""
+r"""
 pTRC Framework - Core Simulation Module: Pi-Square Lattice Crystallization Bounds
 Operational Domain: Discrete Fixed-Point Expansion (\mathbb{Z}) inside geometric arrays.
 Models macro-crystalline stability nodes drift-free without floating-point pi variables.

@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Chemical Resonance & Spatial Chirality
 Operational Domain: Discrete Coordinate Matching (\mathbb{Z}) using mirror-molecule states.
 Screens molecular symmetry configurations without float trigonometry, fractions, or pi.

@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Symmetrical Internal Feedback Loopback
 Operational Domain: Discrete Register Echo Permutations (\mathbb{Z}) inside the group ring.
 Maintains absolute state conservation laws across cascaded loop steps without data decay.

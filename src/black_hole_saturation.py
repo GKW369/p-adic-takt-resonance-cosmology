@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Black Hole Lattice Saturation Bounds
 Operational Domain: Discrete Sphere Packing Limits (\mathbb{Z}) using 144-facet structures.
 Audits mass-to-volume register state capacities without floats or transcendental values.

@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Anisotropic Ion Transport Channels
 Operational Domain: Pure Integer Sieve Trajectories (\mathbb{Z}) inside crystalline layers.
 Tracks state-of-charge geometries drift-free without fractional metrics.

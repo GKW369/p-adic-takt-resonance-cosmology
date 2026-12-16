@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Cosmological Hubble Tension Resolution
 Operational Domain: Pure Integer Grid Expansion Permutations (\mathbb{Z}) over global clock cycles.
 Resolves directional drift metrics without continuous Hubble constants, float metrics, or pi.

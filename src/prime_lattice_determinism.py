@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Sieve Module: Deterministic Prime Lattice Sieve
 Operational Domain: Pure Integer Sieve Filters (\mathbb{Z}) acting inside primorial intervals.
 Maps allowed non-interfering coordinate tracks without continuous field operations.

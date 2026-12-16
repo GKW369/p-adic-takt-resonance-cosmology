@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Calibration Module: Primorial Resonance Base Alignment
 Operational Domain: Pure Integer Sieve Transitions (\mathbb{Z}) within the 210-ring.
 Calibrates systemic node synchronization drift-free without continuous variables.

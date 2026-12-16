@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Sieve Module: Lattice Symmetry & Phase Verification
 Operational Domain: Pure Integer Coordinate Auditing (\mathbb{Z}) within primorial bounds.
 Verifies isotropic state configurations without float interpolation, continuous trigonometry, or pi.

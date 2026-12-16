@@ -18,7 +18,7 @@
 # ==============================================================================
 
 # -*- coding: utf-8 -*-
-"""
+r"""
 pTRC Framework - Core Simulation Module: Edge-Sharing Polyhedral Gravity Fields
 Operational Domain: Discrete Gravitational Potential Mapping on whole-number scales (\mathbb{Z}).
 Computes localized spatial curvature grids without continuous metrics or real fields.
