@@ -126,7 +126,7 @@ If not, see <https://gnu.org>.
 # pTRC Framework: p-Adic Takt Resonance Cosmology
 **A Discrete, Multi-Modular Integer Inference & Look-Up System (\(\mathbb{Z}\))** 
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24234845.svg) [![pTRC Audit](https://github.com/GKW369/p-adic-takt-resonance-cosmology/actions/workflows/test_matrix.yml/badge.svg)](https://github.com/GKW369/p-adic-takt-resonance-cosmology/actions/workflows/test_matrix.yml)](https://doi.org/10.5281/zenodo.24234845)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24234845.svg)](https://doi.org/10.5281/zenodo.24234845) [![pTRC Audit](https://github.com/GKW369/p-adic-takt-resonance-cosmology/actions/workflows/test_matrix.yml/badge.svg)](https://github.com/GKW369/p-adic-takt-resonance-cosmology/actions/workflows/test_matrix.yml)
 
 ---
 
