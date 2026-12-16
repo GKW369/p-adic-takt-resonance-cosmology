@@ -99,10 +99,10 @@ def _hash_transcript_py(domain_tag: int, in_a: bytes, in_b: bytes = b"") -> Tupl
         v = (info_buf[idx] ^ b ^ ((i >> 6) * 31)) & 0xFF
         info_buf[idx] = 0xFF if v == 0 else v
 
-    info_buf ^= len(in_a) & 0xFF
-    info_buf ^= (len(in_a) >> 8) & 0xFF
-    info_buf ^= len(in_b) & 0xFF
-    info_buf ^= (len(in_b) >> 8) & 0xFF
+    info_buf[0] ^= len(in_a) & 0xFF
+    info_buf[1] ^= (len(in_a) >> 8) & 0xFF
+    info_buf[2] ^= len(in_b) & 0xFF
+    info_buf[3] ^= (len(in_b) >> 8) & 0xFF
 
     return ptrc_kdf_derive(bytes(seed_buf), bytes(info_buf))
 
