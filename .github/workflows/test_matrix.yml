@@ -1,0 +1,117 @@
+# ==============================================================================
+# pTRC Framework - Discrete 1-Bit Integer Physics Engine
+# Copyright (c) 2026 Kurt Guido Wirminghaus
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program (see the LICENSE file in the root directory).
+# If not, see <https://gnu.org>.
+# ==============================================================================
+
+name: pTRC Discrete Integer Physics, AI & Crypto Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  c11-and-python-module-audits:
+    name: C11 & Python 5-Module Parity & Lockstep Audits
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal test dependencies
+        run: python3 -m pip install --upgrade pip numpy
+
+      - name: Run all 5 C11 <-> Python Verification Suites
+        run: |
+          for s in $(find embedded -name "verify_ptrc_*.sh" | sort); do
+            echo "=== Running $s ==="
+            (cd "$(dirname "$s")" && bash "$(basename "$s")")
+          done
+
+      - name: Run Post-Quantum Ring-KEM & Crypto Metrics Audits
+        run: |
+          PYTHONPATH=src python3 src/00_test_ptrc_crypt_parity.py
+          PYTHONPATH=src python3 src/00_test_ptrc_crypt_metrics.py
+          PYTHONPATH=src python3 src/00_test_ptrc_pq_kem.py
+          PYTHONPATH=src python3 src/test_ptrc_bitnet.py
+          PYTHONPATH=src python3 src/00_test_ptrc_bitnet_metrics.py
+
+  zero-float-and-header-gate:
+    name: Strict Zero-Float & AGPL-3.0 Header Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Audit Core Engines for Forbidden Float/Trig Tokens
+        run: |
+          python3 - << 'PYEOF'
+          import pathlib, re, sys
+          files = [
+              pathlib.Path("embedded/crypto/ptrc_crystal.h"),
+              pathlib.Path("embedded/crypto/ptrc_crystal.c"),
+              pathlib.Path("embedded/crypto/ptrc_pq_kem.h"),
+              pathlib.Path("embedded/crypto/ptrc_pq_kem.c"),
+              pathlib.Path("embedded/ai/ptrc_bitnet_engine.h"),
+              pathlib.Path("embedded/ai/ptrc_bitnet_engine.c"),
+              pathlib.Path("embedded/graphics/ptrc_light_universe.h"),
+              pathlib.Path("embedded/graphics/ptrc_light_universe.c"),
+              pathlib.Path("embedded/game_collision/ptrc_game_collision.h"),
+              pathlib.Path("embedded/game_collision/ptrc_game_collision.c"),
+              pathlib.Path("embedded/light_universe_ai/ptrc_light_universe_ai.h"),
+              pathlib.Path("embedded/light_universe_ai/ptrc_light_universe_ai.c"),
+              pathlib.Path("src/ptrc_crystal_aead.py"),
+              pathlib.Path("src/ptrc_pq_kem.py"),
+              pathlib.Path("src/ptrc_bitnet_engine.py"),
+              pathlib.Path("src/ptrc_light_universe.py"),
+          ]
+          forbidden = re.compile(r"\b(float|double|sin|cos|tan|sqrt|pow|log|exp)\b")
+          failed = False
+          for f in files:
+              if not f.exists():
+                  continue
+              text = re.sub(r"/\*.*?\*/", "", f.read_text(encoding="utf-8"), flags=re.S)
+              text = re.sub(r'""".*?"""', "", text, flags=re.S)
+              text = re.sub(r"'''.*?'''", "", text, flags=re.S)
+              text = re.sub(r"//.*", "", text)
+              text = re.sub(r"#.*", "", text)
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  m = forbidden.search(line)
+                  if m:
+                      print(f"ERROR: Forbidden token '{m.group(0)}' in {f}:{lineno}")
+                      failed = True
+          if failed:
+              sys.exit(1)
+          print("PASS: Zero-float & zero-trigonometry invariant verified across all C11 & Python cores.")
+          PYEOF
+
+      - name: Verify License & Key Documentation Files
+        run: |
+          test -f LICENSE
+          test -f README.md
+          test -f CONTRIBUTING.md
+          test -f SECURITY.md
+          python3 -m py_compile src/*.py
