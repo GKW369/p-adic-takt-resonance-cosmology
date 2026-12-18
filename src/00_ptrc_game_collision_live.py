@@ -154,18 +154,18 @@ class PtrcGameCollisionLiveViewer:
         self.paused = False
         self.netcode_only = False
         self.closing = False
-        self.target_dt = 1.0 / 60.0
+        self.target_dt_ns = 16666667
         self.ticks_per_frame = 1  # 40 FPS rock-solid pacing (Keys: 1=25fps, 2=40fps, 3=Max)
-        self.next_frame_t = time.perf_counter()
+        self.next_frame_t_ns = time.perf_counter_ns()
         if "--top" in sys.argv: self.world.sim.cam_pitch_idx = 548
 
         self.root.bind("<Escape>", lambda _e: self.close())
         self.root.bind("<space>", lambda _e: setattr(self, "paused", not self.paused))
-        self.root.bind("<KeyPress-1>", lambda _e: setattr(self, "target_dt", 0.040))
-        self.root.bind("<KeyPress-2>", lambda _e: setattr(self, "target_dt", 0.025))
-        self.root.bind("<KeyPress-3>", lambda _e: setattr(self, "target_dt", 0.001))
-        for k in ("<plus>", "<KP_Add>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", min(137, self.ticks_per_frame + 1)) if self.target_dt <= 0.017 else setattr(self, "target_dt", max(1.0/60.0, self.target_dt - 0.008)))
-        for k in ("<minus>", "<KP_Subtract>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", max(1, self.ticks_per_frame - 1)) if self.ticks_per_frame > 1 else setattr(self, "target_dt", min(0.10, self.target_dt + 0.008)))
+        self.root.bind("<KeyPress-1>", lambda _e: setattr(self, "target_dt_ns", 40000000))
+        self.root.bind("<KeyPress-2>", lambda _e: setattr(self, "target_dt_ns", 25000000))
+        self.root.bind("<KeyPress-3>", lambda _e: setattr(self, "target_dt_ns", 1000000))
+        for k in ("<plus>", "<KP_Add>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", min(137, self.ticks_per_frame + 1)) if self.target_dt_ns <= 17000000 else setattr(self, "target_dt_ns", max(16666667, self.target_dt_ns - 8000000)))
+        for k in ("<minus>", "<KP_Subtract>"): self.root.bind(k, lambda _e: setattr(self, "ticks_per_frame", max(1, self.ticks_per_frame - 1)) if self.ticks_per_frame > 1 else setattr(self, "target_dt_ns", min(100000000, self.target_dt_ns + 8000000)))
         self.root.bind("<Left>", lambda _e: self._rotate_cam(-dy, 0))
         self.root.bind("<Right>", lambda _e: self._rotate_cam(dy, 0))
         self.root.bind("<Up>", lambda _e: self._rotate_cam(0, -dp))
@@ -185,54 +185,38 @@ class PtrcGameCollisionLiveViewer:
     def update_loop(self) -> None:
         if self.closing:
             return
-        t0 = time.perf_counter()
+        t0 = time.perf_counter_ns()
         w = self.world
         if not self.paused:
             for _ in range(self.ticks_per_frame):
                 self.lib.ptrc_gc_step_tick(ctypes.byref(w))
-        t1_phys = time.perf_counter()
-        phys_ms = ((t1_phys - t0) * 1000.0) / max(1, self.ticks_per_frame)
-
+        t1 = time.perf_counter_ns()
+        phys_us = max(1, (t1 - t0) // (1000 * max(1, self.ticks_per_frame)))
+        tps = 1000000 // phys_us
         if self.netcode_only:
             if hasattr(self.lib, "ptrc_gc_set_gpu_visible"):
                 self.lib.ptrc_gc_set_gpu_visible(0)
             ctypes.memset(self.rgb_ptr, 1, self.width * self.height * 3)
-            tps = int(1000.0 / max(0.05, phys_ms))
             if hasattr(self.lib, "ptrc_gc_draw_netcode_banner"):
                 self.lib.ptrc_gc_draw_netcode_banner(self.rgb_ptr, self.width, self.height, tps, tps * 780000, w.lockstep_state_hash)
         else:
-            ctypes.memset(self.rgb_ptr, 1, self.width * self.height * 3) if self.netcode_only else self.lib.ptrc_gc_render_rgb24(ctypes.byref(w), self.width, self.height, self.rgb_ptr)
-        t2_rend = time.perf_counter()
-
-        rend_ms = (t2_rend - t1_phys) * 1000.0
-        tot_ms = max(0.1, phys_ms + rend_ms)
-        c11_fps = 1000.0 / tot_ms
-        sim_sec = w.sim.takt_counter / 30.0
-        stall_info = "TUNNELING: 0" if w.tunneling_escapes == 0 else f"TUNNELING: {w.tunneling_escapes}"
-
+            self.lib.ptrc_gc_render_rgb24(ctypes.byref(w), self.width, self.height, self.rgb_ptr)
+        t2 = time.perf_counter_ns()
+        rend_us = max(1, (t2 - t1) // 1000)
+        c11_fps = 1000000 // max(1, phys_us + rend_us)
+        tun = "TUNNELING: NONE" if w.tunneling_escapes == 0 else f"TUNNELING: {w.tunneling_escapes}"
         if self.netcode_only:
-            self.lib.ptrc_gc_draw_hud(self.rgb_ptr, self.width, self.height, f"NETCODE HEADLESS MODE (KEY N = 3D | V = TOP | B = OUTLET) | {int(1000.0/max(0.05,phys_ms)):,} TICKS/S ({int((1000.0/max(0.05,phys_ms))*780000):,} CRYSTALS/S) | 0-FLOAT Z\\{{0}}".encode("ascii"), f"TICK: {w.sim.takt_counter:,} | COLLISIONS: {w.total_collisions:,} (SPHERE: {w.rigid_sphere_hits:,}, CLUSTER: {w.particle_collisions:,}) | TUNNELING: {w.tunneling_escapes} | HASH: 0x{w.lockstep_state_hash:016X} | LOCKSTEP-OK".encode("ascii"))
+            self.lib.ptrc_gc_draw_hud(self.rgb_ptr, self.width, self.height, f"NETCODE HEADLESS MODE (KEY N = 3D | V = TOP | B = OUTLET) | {tps:,} TICKS/S ({tps*780000:,} CRYSTALS/S) | 0-FLOAT Z\\{{0}}".encode("ascii"), f"TICK: {w.sim.takt_counter:,} | COLLISIONS: {w.total_collisions:,} (SPHERE: {w.rigid_sphere_hits:,}, CLUSTER: {w.particle_collisions:,}) | {tun} | HASH: 0x{w.lockstep_state_hash:016X} | LOCKSTEP-OK".encode("ascii"))
         elif self.use_hud:
-            line1 = (
-                f"pTRC GAME-COLLISION C11 (0-FLOAT) | CRYSTALS: {w.active_crystal_nodes:,} (60k x 1+12) | "
-                f"C11-PHYS: {phys_ms:05.2f}ms | ZBUF: {rend_ms:04.1f}ms | C11-MAX: {c11_fps:05.1f} FPS"
-            )
-            line2 = (
-                f"TIME: {sim_sec:06.1f}s | TICK: {w.sim.takt_counter:,} | "
-                f"TOTAL COLLISIONS: {w.total_collisions:,} (SPHERE: {w.rigid_sphere_hits:,}, CLUSTER: {w.particle_collisions:,}) | "
-                f"{stall_info} | HASH: 0x{w.lockstep_state_hash:016X} | LOCKSTEP-OK"
-            )
-            self.lib.ptrc_gc_draw_hud(self.rgb_ptr, self.width, self.height, line1.encode("ascii"), line2.encode("ascii"))
-
+            l1 = f"pTRC GAME-COLLISION C11 (0-FLOAT) | CRYSTALS: {w.active_crystal_nodes:,} (60k x 1+12) | PHYS: {phys_us}us | REND: {rend_us}us | {c11_fps} FPS"
+            l2 = f"TICK: {w.sim.takt_counter:,} | COLLISIONS: {w.total_collisions:,} (SPHERE: {w.rigid_sphere_hits:,}, CLUSTER: {w.particle_collisions:,}) | {tun} | HASH: 0x{w.lockstep_state_hash:016X} | LOCKSTEP-OK"
+            self.lib.ptrc_gc_draw_hud(self.rgb_ptr, self.width, self.height, l1.encode("ascii"), l2.encode("ascii"))
         if self.use_x11:
             self.lib.ptrc_x11_present_rgb24(self.canvas_win_id, self.width, self.height, self.rgb_ptr)
-
-        now = time.perf_counter()
-        if now - self.next_frame_t > 0.1:
-            self.next_frame_t = now
-        self.next_frame_t += self.target_dt
-        wait_ms = max(1, int((self.next_frame_t - now) * 1000.0))
-        pass
+        now = time.perf_counter_ns()
+        if now - self.next_frame_t_ns > 100000000:
+            self.next_frame_t_ns = now
+        self.next_frame_t_ns += self.target_dt_ns
 
     def close(self) -> None:
         if self.closing:
@@ -246,12 +230,16 @@ class PtrcGameCollisionLiveViewer:
         self.root.update()
         self.canvas.focus_force()
         self.root.update()
-        self.next_frame_t = time.perf_counter()
+        self.next_frame_t_ns = time.perf_counter_ns()
         if "--top" in sys.argv: self.world.sim.cam_pitch_idx = 548
         while not self.closing:
             self.update_loop()
             if hasattr(self.lib, "ptrc_x11_poll_key"):
-                raw_ks = int(self.lib.ptrc_x11_poll_key()); slow = bool(raw_ks & 0x10000); ks = raw_ks & 0xFFFF; dy = 3 if slow else 14; dp = 2 if slow else 10
+                raw_ks = int(self.lib.ptrc_x11_poll_key())
+                if raw_ks & 0xF00000:
+                    s2 = bool(raw_ks & 0x10000); d2y = 3 if s2 else 14; d2p = 2 if s2 else 10; m2 = (raw_ks >> 20) & 15
+                    self._rotate_cam((-d2y if (m2&4) else 0)+(d2y if (m2&8) else 0), (-d2p if (m2&1) else 0)+(d2p if (m2&2) else 0))
+                slow = bool(raw_ks & 0x10000); ks = raw_ks & 0xFFFF; dy = 3 if slow else 14; dp = 2 if slow else 10
                 if ks == 0xFF1B:  # ESC
                     self.close()
                     break
@@ -269,27 +257,27 @@ class PtrcGameCollisionLiveViewer:
                 elif ks == 0x0034:  # 4 (137-Takt Resonanz)
                     self.ticks_per_frame = 137
                 elif ks in (0x002B, 0xFFAB):  # + Schneller
-                    if self.target_dt > 0.017:
-                        self.target_dt = max(1.0 / 60.0, self.target_dt - 0.008)
+                    if self.target_dt_ns > 17000000:
+                        self.target_dt_ns = max(16666667, self.target_dt_ns - 8000000)
                     else:
                         self.ticks_per_frame = min(137, self.ticks_per_frame + 1)
                 elif ks in (0x002D, 0xFFAD):  # - Langsamer
                     if self.ticks_per_frame > 1:
                         self.ticks_per_frame -= 1
                     else:
-                        self.target_dt = min(0.10, self.target_dt + 0.008)
+                        self.target_dt_ns = min(100000000, self.target_dt_ns + 8000000)
                 elif ks in (0xFF51, 0x0061):  # Left / a
-                    self._rotate_cam(-dy, 0)
+                    acc_dy -= dy
                 elif ks in (0xFF53, 0x0064):  # Right / d
-                    self._rotate_cam(dy, 0)
+                    acc_dy += dy
                 elif ks in (0xFF52, 0x0077):  # Up / w
-                    self._rotate_cam(0, -dp)
+                    acc_dp -= dp
                 elif ks in (0xFF54, 0x0073):  # Down / s
-                    self._rotate_cam(0, dp)
-            now = time.perf_counter()
-            rem = self.next_frame_t - now
-            if rem > 0.001:
-                time.sleep(rem)
+                    acc_dp += dp
+            now_ns = time.perf_counter_ns()
+            rem_us = (self.next_frame_t_ns - now_ns) // 1000
+            if rem_us > 1000:
+                ctypes.CDLL(None).usleep(ctypes.c_uint(rem_us))
         return 0
 
 

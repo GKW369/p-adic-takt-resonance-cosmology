@@ -557,7 +557,7 @@ int ptrc_x11_poll_key(void) {
     static int (*pXNextEvent)(void*, void*) = NULL;
     static unsigned long (*pXLookupKeysym)(void*, int) = NULL;
     if (!GC_X11_DPY) return 0;
-    int(*qk)(void*,char*)=dlsym(dlopen("libX11.so.6",1),"XQueryKeymap");char km[32]={0};static uint8_t prev_k=0;if(qk){qk(GC_X11_DPY,km);if(km[1]&2)return 0xFF1B;uint8_t cur=((km[6]&0x80)?1:0)|((km[7]&1)?2:0)|((km[7]&2)?4:0);uint8_t edge=cur&(uint8_t)~prev_k;prev_k=cur;if(edge&1)return 0x0076;if(edge&4)return 0x006E;if(km[1]&0x04)return 0x0031;if(km[1]&0x08)return 0x0032;if(km[1]&0x10)return 0x0033;if(km[3]&0x08)return 0x0072;int sh=((km[6]&0x04)||(km[7]&0x40))?0x10000:0;if((km[3]&0x02)||(km[13]&0x80))return 0xFF52|sh;if((km[4]&0x80)||(km[14]&0x10))return 0xFF54|sh;if((km[4]&0x40)||(km[14]&0x02))return 0xFF51|sh;if((km[5]&0x01)||(km[14]&0x04))return 0xFF53|sh;}
+    int(*qk)(void*,char*)=dlsym(dlopen("libX11.so.6",1),"XQueryKeymap");char km[32]={0};static uint8_t prev_k=0;if(qk){qk(GC_X11_DPY,km);if(km[1]&2)return 0xFF1B;uint8_t cur=((km[6]&0x80)?1:0)|((km[7]&1)?2:0)|((km[7]&2)?4:0);uint8_t edge=cur&(uint8_t)~prev_k;prev_k=cur;if(edge&1)return 0x0076;if(edge&4)return 0x006E;if(km[1]&0x04)return 0x0031;if(km[1]&0x08)return 0x0032;if(km[1]&0x10)return 0x0033;if(km[3]&0x08)return 0x0072;int sh=((km[6]&0x04)||(km[7]&0x40))?0x10000:0;int dir=(((km[3]&0x02)||(km[13]&0x80))?1:0)|(((km[4]&0x80)||(km[14]&0x10))?2:0)|(((km[4]&0x40)||(km[14]&0x02))?4:0)|(((km[5]&0x01)||(km[14]&0x04))?8:0);if(dir)return (dir<<20)|sh;}
     if (!pXPending) {
         void *xlib = dlopen("libX11.so.6", RTLD_LAZY | RTLD_LOCAL);
         if (!xlib) return 0;

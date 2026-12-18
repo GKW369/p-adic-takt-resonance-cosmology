@@ -60,5 +60,5 @@ with tempfile.TemporaryDirectory() as tmp:
     print("============================================================================")
 
 v = gc.PtrcGameCollisionLiveViewer()
-v._set_geom(2)
+v.world.sim.tunnel_geometry_mode = 2
 v.run()
